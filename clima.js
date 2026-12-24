@@ -90,7 +90,7 @@ const clave=()=>[['más frío que la media',FRI],['parecido','#A8AAB2'],['más c
 
 let M=null,cv=null,cx=null,anda=false,sopla=0,cred=Array(8).fill(0),parts=[],t0=0,tv=0,auto=0;
 const mapaRosa=()=>{if(!M||!D)return;const g=M.G.vie;g.replaceChildren();const r=rosa(S.per),l=$('#lienzo'),R=Math.min(l.clientWidth,l.clientHeight)*.36,e=R/26,c=el('g',{},g),chico=l.clientWidth<520;c.style.transform=`translate(${M.cen[0]}px,${M.cen[1]}px) scale(var(--u))`;
- el('circle',{r:R+4,style:'fill:#FBFBF8;fill-opacity:.45;stroke:none'},c);for(const q of[10,20])el('circle',{r:q*e,class:'aro'},c);
+ el('circle',{r:R+4,style:'fill:var(--halo);fill-opacity:.45;stroke:none'},c);for(const q of[10,20])el('circle',{r:q*e,class:'aro'},c);
  r.f.forEach((f,k)=>{const p=el('path',{d:petalo(k,Math.max(12,f*e)),class:'pet',style:`fill:${mezcla(r.d[k],3)}`,'data-k':k},c);p.addEventListener('click',v=>{v.stopPropagation();S.viento=S.viento===k?-1:k;sopla=k;marca();lee2()});p.addEventListener('pointermove',v=>muestra(v,fraseV(k)));p.addEventListener('pointerleave',()=>tip.style.display='none');const a=k*Math.PI/4,d=Math.max(12,f*e)+(k%4===0?13:17),t=el('text',{x:Math.sin(a)*d,y:-Math.cos(a)*d+4,'text-anchor':k===0||k===4?'middle':k<4?'start':'end',class:'rv'},c);t.textContent=`${R8[k]} ${nf(f,0)} %`});
  if(!chico){const q=meses(S.per);if(S.per){const o=sol(INI[q[q.length===1?0:1]]+15);for(const[az,t]of[[o.az,'sale '+hora(o.sale)],[360-o.az,'se pone '+hora(o.pone)]]){const a=az*Math.PI/180,x=Math.sin(a)*(R+34),y=-Math.cos(a)*(R+34);el('circle',{cx:x,cy:y,r:8,class:'sol'},c);const z=el('text',{x:x,y:y+22,'text-anchor':'middle',class:'rv s'},c);z.textContent=t}}}
  marca()};

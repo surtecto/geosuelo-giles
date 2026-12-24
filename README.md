@@ -15,6 +15,10 @@ Sitio estático, sin compilación: `index.html`, `app.js` (mapa), `clima.js` (gr
 `data.json`, `capas.json` y `clima.json`, y la carpeta `img/`. Para verlo en la computadora hace falta un servidor
 local, por ejemplo `python3 -m http.server`.
 
+El mapa lleva una base satelital (Esri World Imagery) que se prende, se apaga y se transparenta, siempre al fondo. Las
+demás capas se ordenan con las flechas y tienen cada una su opacidad; el navegador recuerda lo elegido. La web tiene
+versión clara y oscura, con la misma paleta que «San Andrés de Giles, su proceso».
+
 ## Fuentes e imágenes
 
 Suelos: INTA. Curvas y arroyos: IGN y SIG municipal. Clima: pluviómetro municipal, NASA POWER y NOAA. Cobertura: ESA

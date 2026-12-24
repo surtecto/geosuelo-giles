@@ -13,9 +13,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..700;1,400..700&family=Saira:wdth,wght@50..125,300..700&family=Saira+Stencil+One&display=swap">
 <style>
-:root{--paper:#F5F5F0;--sheet:#FBFBF8;--panel:#EEEEEA;--ink:#23264F;--ink-2:#585B83;--line:#C9CAD6;--line-2:#DCDDE5;--diazo:#2F3489;--carmin:#B3203E;--c1:#3F6FB8;--c2:#2E8B57;--c3:#C07F00;--arb:#1F5A3A;--agua:#2D5FA5;--neutro:#C9CAD6;--bajo:122,138,204;--alto:251,251,248;--halo:#FBFBF8;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#0F2D4B;--sheet:#11335A;--panel:#0C2742;--ink:#EAF2F9;--ink-2:#A7C1D8;--line:#2E5378;--line-2:#244668;--diazo:#D8E8F6;--carmin:#FF9BB0;--c1:#4E8FE0;--c2:#3FA36A;--c3:#D08A10;--arb:#8FE0B0;--agua:#AACDFF;--neutro:#48698B;--bajo:8,27,48;--alto:44,96,146;--halo:#0C2742;color-scheme:dark}}
-:root[data-theme=dark]{--paper:#0F2D4B;--sheet:#11335A;--panel:#0C2742;--ink:#EAF2F9;--ink-2:#A7C1D8;--line:#2E5378;--line-2:#244668;--diazo:#D8E8F6;--carmin:#FF9BB0;--c1:#4E8FE0;--c2:#3FA36A;--c3:#D08A10;--arb:#8FE0B0;--agua:#AACDFF;--neutro:#48698B;--bajo:8,27,48;--alto:44,96,146;--halo:#0C2742;color-scheme:dark}
+:root{--paper:#F5F5F0;--sheet:#FBFBF8;--panel:#EEEEEA;--ink:#23264F;--ink-2:#585B83;--line:#C9CAD6;--line-2:#DCDDE5;--diazo:#2F3489;--carmin:#B3203E;--c1:#2D5FA5;--c2:#2C6A3C;--c3:#9E6E00;--arb:#2C6A3C;--cel:#2D5FA5;--fondo:#F0F0ED;--tema:1;--curva:#8A5A2B;--rn:#C4202F;--rp:#E07A1F;--ct:#8A5A2B;--cv:#6B6257;--ga:#16161A;--ho:#C8202D;--co:#5A3D8A;--agua:#2D5FA5;--neutro:#C9CAD6;--bajo:122,138,204;--alto:251,251,248;--halo:#FBFBF8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#0F2D4B;--sheet:#11335A;--panel:#0C2742;--ink:#EAF2F9;--ink-2:#A7C1D8;--line:#2E5378;--line-2:#244668;--diazo:#D8E8F6;--carmin:#FF9BB0;--c1:#AACDFF;--c2:#9ADCAB;--c3:#FFD45E;--arb:#9ADCAB;--cel:#4E8FE0;--fondo:#0C2742;--tema:.74;--curva:#E3C39A;--rn:#FF8F8F;--rp:#FFB777;--ct:#E3C39A;--cv:#C9C1B4;--ga:#F6F3EA;--ho:#FF8F8F;--co:#D3B8FF;--agua:#AACDFF;--neutro:#48698B;--bajo:8,27,48;--alto:44,96,146;--halo:#0C2742;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#0F2D4B;--sheet:#11335A;--panel:#0C2742;--ink:#EAF2F9;--ink-2:#A7C1D8;--line:#2E5378;--line-2:#244668;--diazo:#D8E8F6;--carmin:#FF9BB0;--c1:#AACDFF;--c2:#9ADCAB;--c3:#FFD45E;--arb:#9ADCAB;--cel:#4E8FE0;--fondo:#0C2742;--tema:.74;--curva:#E3C39A;--rn:#FF8F8F;--rp:#FFB777;--ct:#E3C39A;--cv:#C9C1B4;--ga:#F6F3EA;--ho:#FF8F8F;--co:#D3B8FF;--agua:#AACDFF;--neutro:#48698B;--bajo:8,27,48;--alto:44,96,146;--halo:#0C2742;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.62 Alegreya,Georgia,serif;overflow-wrap:break-word}
@@ -80,8 +80,7 @@ button[aria-pressed=true]{background:var(--diazo);color:var(--sheet);border-colo
 .yo{r:calc(var(--u)*7px);fill:var(--carmin);stroke:var(--halo);stroke-width:calc(var(--u)*2.5px)}
 #lienzo.chico [data-g=agT]{visibility:hidden}
 .chico #mapa[data-v=cuencas] [data-g=lug] text,.chico #mapa .men2,.chico #mapa[data-v=suelos] [data-g=lug]{visibility:hidden}
-.lienzo,.pie{--paper:#F5F5F0;--sheet:#FBFBF8;--panel:#EEEEEA;--ink:#23264F;--ink-2:#585B83;--line:#C9CAD6;--line-2:#DCDDE5;--diazo:#2F3489;--carmin:#B3203E;--c1:#3F6FB8;--c2:#2E8B57;--c3:#A86A00;--agua:#1F5FB4;--halo:#FBFBF8;--curva:#8A5A2B;--rn:#C4202F;--rp:#E07A1F;--ct:#8A5A2B;--cv:#6B6257;--ga:#16161A;--ho:#C8202D;--co:#5A3D8A}
-.lienzo{background:#E9E9E5;color:var(--ink);color-scheme:light}
+.lienzo{background:var(--fondo);color:var(--ink)}
 .bcap{position:absolute;left:12px;top:12px;z-index:2;font-weight:600;min-height:40px}
 .panel{position:absolute;left:12px;top:60px;z-index:4;width:min(286px,calc(100% - 24px));max-height:calc(100% - 72px);overflow:auto;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:12px 14px;font:400 .92rem/1.4 Saira,sans-serif;box-shadow:0 4px 18px rgba(20,24,60,.18)}
 .panel[hidden],#fijo[hidden]{display:none}
@@ -94,9 +93,9 @@ button[aria-pressed=true]{background:var(--diazo);color:var(--sheet);border-colo
 #fijo,#irCru{width:100%;margin-top:8px}
 .punto{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin:6px 0 0;font-size:.86rem}.punto dt{color:var(--ink-2)}.punto dd{margin:0;font-weight:500}
 .cla{border:0;background:none;min-height:24px;padding:1px 2px;font-size:inherit;color:inherit;border-radius:2px;text-align:left}.cla:disabled{cursor:default;color:inherit}button.cla[aria-pressed=true]{background:none;color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;font-weight:600}.ley em{font-style:normal;font-weight:600;color:var(--ink);width:100%}
-.ley{background:transparent}.pie{background:#FBFBF8;color:#23264F}
+#ley i:not(.l):not(.r){filter:brightness(var(--tema));outline:1px solid color-mix(in srgb,var(--ink) 38%,transparent)}
 .cru th i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}.cru{font-size:.84rem}.cru th,.cru td{padding:3px 5px;vertical-align:middle}.cru thead th{vertical-align:bottom;min-width:50px;font-weight:500}.cru tbody th{font-weight:500;min-width:96px}
-.cru td[data-c]{background:color-mix(in srgb,var(--c1) var(--p),transparent);padding:0}.cru td button{border:0;background:none;width:100%;min-height:30px;padding:3px 6px;text-align:right;font-size:inherit;border-radius:0;font-variant-numeric:tabular-nums}.cru td button:hover{outline:2px solid var(--diazo);outline-offset:-2px}.cru td.on{background:var(--carmin)}.cru td.on button{color:var(--sheet);font-weight:600}.cru tfoot th,.cru tfoot td{font-weight:600}
+.cru td[data-c]{background:color-mix(in srgb,var(--cel) var(--p),transparent);padding:0}.cru td button{border:0;background:none;width:100%;min-height:30px;padding:3px 6px;text-align:right;font-size:inherit;border-radius:0;font-variant-numeric:tabular-nums}.cru td button:hover{outline:2px solid var(--diazo);outline-offset:-2px}.cru td.on{background:var(--carmin)}.cru td.on button{color:var(--sheet);font-weight:600}.cru tfoot th,.cru tfoot td{font-weight:600}
 .ap{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.ap button{font-size:.88rem}
 .cru2{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}.cru2 label{font:600 .9rem Saira,sans-serif}.cru2 select{width:100%;display:block;margin-top:3px}
 .cur2{stroke:var(--curva);stroke-width:.8;stroke-opacity:.75}
@@ -146,9 +145,10 @@ ul.no{padding-left:1.1em;max-width:36em;margin:0 0 1.4em}ul.no li{margin-bottom:
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media print{.mapa{position:static;height:60vh}}
 [hidden]{display:none!important}
-:root{--bh:47px}
+:root{--tb:47px;--pb:44px;--bh:calc(var(--tb) + var(--pb))}
+@media (max-width:900px){:root{--pb:0px}}
 html{scroll-padding-top:calc(var(--bh) + 18px)}
-.tabs{position:sticky;top:0;z-index:6;height:var(--bh);display:flex;align-items:stretch;overflow-x:auto;background:var(--paper);border-bottom:1px solid var(--line);padding:0 clamp(8px,1.4vw,20px);scrollbar-width:none}
+.tabs{position:sticky;top:var(--pb);z-index:6;height:var(--tb);display:flex;align-items:stretch;overflow-x:auto;background:var(--paper);border-bottom:1px solid var(--line);padding:0 clamp(8px,1.4vw,20px);scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{flex:none;display:flex;align-items:center;padding:0 10px;font-size:.94rem;color:var(--ink);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}
 .tabs a:hover{border-bottom-color:var(--line)}
@@ -181,9 +181,9 @@ body[data-tab=tierra] .sigue{max-width:calc(37em + 40px);margin:0 auto;padding-l
 .rosas button[aria-pressed=true]{background:var(--sheet);color:var(--ink);border-color:var(--diazo);box-shadow:inset 0 0 0 1px var(--diazo)}
 #lRos{margin:10px 0 0}
 #soplo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
-#mapa path.pet{stroke:#FBFBF8;stroke-width:1.5;fill-opacity:.9;cursor:pointer}#mapa path.pet.on{stroke:#23264F;stroke-width:2.5;fill-opacity:1}
-#mapa .g[data-g=vie] text.rv{font-size:13px;font-weight:600;stroke-width:3.5px}#mapa .g[data-g=vie] text.s{font-weight:500;font-size:12.5px}#mapa .sol{fill:#F2B632;stroke:#8A5A00;stroke-width:1.5}#mapa .aro{stroke:#23264F;stroke-opacity:.28;vector-effect:non-scaling-stroke}
-.tiempo{flex:none;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 14px;border-top:1px solid #C9CAD6;background:#FBFBF8;color:#23264F;font-size:.92rem;color-scheme:light;--ink:#23264F;--sheet:#FBFBF8;--line:#C9CAD6;--diazo:#2F3489}
+#mapa path.pet{stroke:var(--halo);stroke-width:1.5;fill-opacity:.9;cursor:pointer}#mapa path.pet.on{stroke:var(--ink);stroke-width:2.5;fill-opacity:1}
+#mapa .g[data-g=vie] text.rv{font-size:13px;font-weight:600;stroke-width:3.5px}#mapa .g[data-g=vie] text.s{font-weight:500;font-size:12.5px}#mapa .sol{fill:#F2B632;stroke:#8A5A00;stroke-width:1.5}#mapa .aro{stroke:var(--ink);stroke-opacity:.28;vector-effect:non-scaling-stroke}
+.tiempo{flex:none;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 14px;border-top:1px solid var(--line);background:var(--sheet);color:var(--ink);font-size:.92rem}
 .tiempo input{flex:1 1 120px;min-width:90px;width:auto}.tiempo b{min-width:6em}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (max-width:900px){
@@ -196,13 +196,53 @@ body[data-tab=tierra] .sigue{max-width:calc(37em + 40px);margin:0 auto;padding-l
 }
 html:has(body[data-tab=tierra]){scroll-padding-top:calc(var(--bh) + 14px)}
 @media (min-width:901px){body[data-tab=clima] .lamina{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.lienzo{background:#F0F0ED}
 .gente{height:max(280px,27.02vw);margin:clamp(10px,2vh,28px) calc(-1*clamp(20px,5vw,72px)) clamp(80px,15vh,170px);background:var(--ink);--m:url(img/gente-tinta.webp);-webkit-mask:var(--m) 50% 100%/cover no-repeat;mask:var(--m) 50% 100%/cover no-repeat}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .gente{--m:url(img/gente-luz.webp)}}
 :root[data-theme=dark] .gente{--m:url(img/gente-luz.webp)}
+/* Barra del Plan SAG, igual a la de las otras webs del Plan */
+.planbar{flex:none;position:relative;z-index:10;background:#1C1A14;color:#F4F0E6;border-bottom:3px solid #4A7C3F;font-family:Saira,"Arial Narrow",Arial,sans-serif;font-weight:500;font-size:14px;line-height:1}
+.pb-in{height:41px;display:flex;align-items:center;gap:4px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.pb-in::-webkit-scrollbar{display:none}
+.planbar a{color:#F4F0E6;text-decoration:none;padding:7px 10px;border-radius:3px;flex:none}
+.planbar a:hover{background:rgba(244,240,230,.12)}
+.planbar a:focus-visible{outline:2px solid #C8973A;outline-offset:1px}
+.planbar a.pb-home{background:#C8973A;color:#1C1A14;font-weight:600;padding:7px 12px}
+.planbar a.pb-home:hover{background:#D9AA4E}
+.pb-sep{flex:none;width:1px;height:20px;background:rgba(244,240,230,.3);margin:0 6px}
+.pb-here{flex:none;padding:7px 10px;box-shadow:inset 0 -2px 0 #7BAF5E;font-weight:600}
+.pb-plan{display:flex;gap:2px;margin-left:auto;flex:none}
+.pb-plan a{color:#CFC8B4}
+@media (max-width:1060px){.pb-plan{display:none}}
+@media (max-width:700px){.pb-in{height:38px}.planbar{font-size:13px}.planbar a{padding:6px 8px}.pb-here{display:none}.pb-sep{display:none}}
+.planbar .pb-ver{flex:none;display:inline-flex;align-items:center;gap:7px;margin-left:8px;min-height:0;padding:6px 10px;border:1px solid rgba(244,240,230,.4);border-radius:3px;background:transparent;color:#F4F0E6;font:inherit;cursor:pointer}
+.planbar .pb-ver:hover{background:rgba(244,240,230,.12);border-color:#F4F0E6}
+.planbar .pb-ver:focus-visible{outline:2px solid #C8973A;outline-offset:1px}
+.pb-ver i{width:13px;height:13px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+@media (max-width:1060px){.planbar .pb-ver{margin-left:auto}}
+.planbar{position:sticky;top:0;z-index:7}@media (max-width:900px){.planbar{position:relative}}
+h1{text-transform:uppercase;letter-spacing:.02em}
+.sat .mapa{--paper:#0F2D4B;--sheet:#11335A;--panel:#0C2742;--ink:#EAF2F9;--ink-2:#A7C1D8;--line:#2E5378;--line-2:#244668;--diazo:#D8E8F6;--carmin:#FF9BB0;--c1:#AACDFF;--c2:#9ADCAB;--c3:#FFD45E;--arb:#9ADCAB;--cel:#4E8FE0;--fondo:#0C2742;--tema:.74;--curva:#E3C39A;--rn:#FF8F8F;--rp:#FFB777;--ct:#E3C39A;--cv:#C9C1B4;--ga:#F6F3EA;--ho:#FF8F8F;--co:#D3B8FF;--agua:#AACDFF;--neutro:#48698B;--bajo:8,27,48;--alto:44,96,146;--halo:#0C2742;color-scheme:dark;color:var(--ink);background:var(--panel)}
+.bsat{position:absolute;right:62px;top:12px;z-index:2;min-height:40px;font-weight:500}
+.cred{position:absolute;right:0;bottom:0;margin:0;max-width:none;padding:2px 7px;font-size:.72rem;line-height:1.35;background:color-mix(in srgb,var(--sheet) 82%,transparent);color:var(--ink)}
+#mapa image{pointer-events:none}
+.ord{border:0;border-top:1px solid var(--line-2);margin:10px 0 0;padding:4px 0 0}.ord legend{font-weight:600;padding:6px 8px 0 0;float:left;width:100%}.ord p{clear:both}
+.co{clear:both;display:grid;grid-template-columns:minmax(0,1fr) 32px 32px;gap:2px 4px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line-2)}
+.co>span,.co>label{line-height:1.25;display:flex;gap:8px;align-items:center}.co>label{grid-column:1/-1;min-height:28px;cursor:pointer}.co input[type=checkbox]{accent-color:var(--diazo);width:17px;height:17px;margin:0}
+.co button{min-height:32px;padding:0;font-size:.72rem}.co button:disabled{opacity:.3;cursor:default}
+.co .cr{grid-column:1/-1;display:flex;gap:8px;align-items:center}.co .cr input{flex:1;width:auto;min-width:0;height:24px}.co output{min-width:3.2em;text-align:right;font-size:.82rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+#resta{width:100%;margin-top:10px}
+@media (max-width:900px){.bsat{right:8px;top:8px;min-height:36px}.cred{font-size:.66rem}.sat .zoom{bottom:24px}}
 </style>
+<script>try{const t=localStorage.getItem('giles-version');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
 </head>
 <body>
+<nav class="planbar" aria-label="Volver al Plan SAG"><div class="pb-in">
+  <a class="pb-home" href="https://surtecto.github.io/WEB-Plan-SAG-V3/#educacion">← Volver al Plan SAG</a>
+  <span class="pb-sep" aria-hidden="true"></span>
+  <span class="pb-here" aria-current="page">San Andrés de Giles, su geosuelo</span>
+  <span class="pb-plan"><a href="https://surtecto.github.io/WEB-Plan-SAG-V3/#sendas">Sendas</a><a href="https://surtecto.github.io/WEB-Plan-SAG-V3/#pueblos">Pueblos</a><a href="https://surtecto.github.io/WEB-Plan-SAG-V3/#educacion">Espacio Educativo</a><a href="https://surtecto.github.io/WEB-Plan-SAG-V3/#documentos">Documentos</a><a href="https://surtecto.github.io/WEB-Plan-SAG-V3/#participacion">Participar</a></span>
+  <button class="pb-ver" id="version" type="button"><i aria-hidden="true"></i><span>Versión oscura</span></button>
+</div></nav>
 <nav class="tabs ui" id="tabs" aria-label="Partes de la web"><a href="#tierra" data-ir="tierra">La tierra</a><a href="#mapa-tab" data-ir="mapa">Mapa</a><i aria-hidden="true"></i><a href="#relieve" data-ir="relieve">Relieve</a><a href="#clima" data-ir="clima">Clima</a><a href="#agua" data-ir="agua">Agua</a><a href="#suelos" data-ir="suelos">Suelos</a><a href="#vida" data-ir="vida">Vegetación</a><i aria-hidden="true"></i><a href="#huellas" data-ir="huellas">Poblamiento</a><a href="#gente" data-ir="gente">Población</a><a href="#rieles" data-ir="rieles">Circulación</a><a href="#rural" data-ir="rural">Uso rural</a><i aria-hidden="true"></i><a href="#riesgos" data-ir="riesgos">Ambiente</a><a href="#horizonte" data-ir="horizonte">Paisaje</a><a href="#pagos" data-ir="pagos">Ordenamiento</a><a href="#fuentes" data-ir="fuentes">Fuentes</a></nav>
 <div class="lamina">
 <main class="texto">
@@ -544,7 +584,7 @@ html:has(body[data-tab=tierra]){scroll-padding-top:calc(var(--bh) + 14px)}
 <li>Hendel (2018), cambios agrarios en San Andrés de Giles, <a href="https://dialnet.unirioja.es/descarga/articulo/6786223.pdf">Ágora</a>.</li>
 <li>Provincia de Buenos Aires, <a href="https://normas.gba.gob.ar/documentos/BdR9P4s7.html">fundamentos de la ley 15.466</a>: fundación de Cucullú. <a href="http://hcdsanandresdegiles.blogspot.com/2015/01/176114-uso-de-agroquimicos.html">Ordenanza 1761/14</a>, uso de agroquímicos. Autovía de la Ruta 41: <a href="https://www.construar.com.ar/2026/05/provincia-de-buenos-aires-transforma-la-ruta-provincial-41-en-autovia-entre-san-andres-de-giles-y-san-antonio-de-areco/">Construar, mayo de 2026</a>.</li>
 <li>Archivo Histórico de Geodesia, duplicados de mensura: 190 mensuras, caminos y poblaciones digitalizados por J. P. Addesso.</li>
-<li>Nombres de los arroyos, lagunas y vías fuera del partido: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, por <a href="https://overturemaps.org/">Overture Maps</a>, licencia ODbL. Cobertura: © <a href="https://esa-worldcover.org/">ESA WorldCover</a> 2021, con datos Copernicus Sentinel modificados, CC BY 4.0. Agua superficial 1984-2021: Comisión Europea, JRC. Relieve: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>, Mapzen y Amazon Web Services.</li>
+<li>Nombres de los arroyos, lagunas y vías fuera del partido: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, por <a href="https://overturemaps.org/">Overture Maps</a>, licencia ODbL. Cobertura: © <a href="https://esa-worldcover.org/">ESA WorldCover</a> 2021, con datos Copernicus Sentinel modificados, CC BY 4.0. Agua superficial 1984-2021: Comisión Europea, JRC. Imagen satelital de base: <a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9">Esri World Imagery</a>, con Vantor, Earthstar Geographics y la comunidad de usuarios SIG. Relieve: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>, Mapzen y Amazon Web Services.</li>
 <li>Red Hidrológica Nacional, estación San Andrés de Giles, en la base del <a href="https://alerta.ina.gob.ar/pub/mapa">Instituto Nacional del Agua</a>, 2025 y 2026.</li>
 </ul>
 </div></section>
@@ -559,12 +599,15 @@ html:has(body[data-tab=tierra]){scroll-padding-top:calc(var(--bh) + 14px)}
 <button type="button" class="bcap b2" id="bCru" aria-pressed="false">Cruzar dos temas</button>
 <div class="panel" id="panel" hidden role="region" aria-label="Administrador de capas"><button type="button" id="pX" aria-label="Cerrar">×</button><h3>Capas del mapa</h3>
 <label class="s" for="temA">Tema de fondo</label><select id="temA"></select><p id="temF"></p>
-<label class="s" for="trans">Transparencia del tema</label><input type="range" id="trans" min="0" max="90" step="5">
+<fieldset class="ord"><legend>Fondo</legend><div id="fondo"></div></fieldset>
+<fieldset class="ord"><legend>Orden de dibujo</legend><p>Arriba tapa abajo. La barra regula la opacidad de cada capa.</p><div id="orden"></div></fieldset>
+<button type="button" id="resta">Restablecer orden y opacidad</button>
 <label class="s" for="temB">Cruzar con</label><select id="temB"></select><p>El segundo tema se dibuja en bandas sobre el primero.</p>
 <button type="button" id="irCru">Medir el cruce en hectáreas</button>
 <div id="capas"></div>
 <button type="button" id="fijo" hidden>Volver a las capas del tema</button>
 <h3 style="margin-top:14px">Qué hay en el punto</h3><p id="puntoU">Tocar el mapa para leer todos los temas en ese lugar.</p><dl class="punto" id="punto"></dl></div>
+<button type="button" class="bsat ui" id="bSat" aria-pressed="false">Satélite</button><p class="cred ui" id="cred" hidden></p>
 <div class="zoom"><button type="button" id="zin" aria-label="Acercar">+</button><button type="button" id="zout" aria-label="Alejar">−</button><button type="button" id="zre" aria-label="Ver el partido entero">⤢</button></div>
 <div class="escala ui"><b id="escT"></b><span id="escB"></span></div></div>
 <div class="tiempo ui" id="tiempo" hidden><button type="button" id="tPlay" aria-pressed="false">▶ Pasar el año</button><label class="vh" for="tMes">Mes</label><input type="range" id="tMes" min="0" max="12" value="0"><b id="tTxt">Todo el año</b><span class="seg" id="tEst" role="group" aria-label="Estación del año"></span></div>
@@ -572,6 +615,7 @@ html:has(body[data-tab=tierra]){scroll-padding-top:calc(var(--bh) + 14px)}
 </aside>
 </div>
 <div id="tip" role="status"></div>
+<script>{const b=document.getElementById('version'),r=document.documentElement,m=matchMedia('(prefers-color-scheme:dark)'),osc=()=>r.dataset.theme?r.dataset.theme==='dark':m.matches,di=()=>{b.lastElementChild.textContent=osc()?'Versión clara':'Versión oscura'};b.onclick=()=>{const t=osc()?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('giles-version',t)}catch{}};m.addEventListener('change',di);new MutationObserver(di).observe(r,{attributes:true,attributeFilter:['data-theme']});addEventListener('storage',e=>{if(e.key==='giles-version'&&(e.newValue==='dark'||e.newValue==='light'))r.dataset.theme=e.newValue});di()}</script>
 <script src="app.js"></script>
 <script src="clima.js"></script>
 </body>
