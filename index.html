@@ -196,9 +196,10 @@ body[data-tab=tierra] .sigue{max-width:calc(37em + 40px);margin:0 auto;padding-l
 }
 html:has(body[data-tab=tierra]){scroll-padding-top:calc(var(--bh) + 14px)}
 @media (min-width:901px){body[data-tab=clima] .lamina{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.gente{height:max(280px,27.02vw);margin:clamp(10px,2vh,28px) calc(-1*clamp(20px,5vw,72px)) clamp(80px,15vh,170px);background:var(--ink);--m:url(img/gente-tinta.webp);-webkit-mask:var(--m) 50% 100%/cover no-repeat;mask:var(--m) 50% 100%/cover no-repeat}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .gente{--m:url(img/gente-luz.webp)}}
-:root[data-theme=dark] .gente{--m:url(img/gente-luz.webp)}
+.gente{width:min(100%,1180px,calc(56vh*2.229));aspect-ratio:2400/1077;margin:clamp(10px,2vh,28px) 0 clamp(40px,7vh,84px);background:var(--ink);--m:url(img/gente-tinta.webp?v=3);-webkit-mask:var(--m) 50% 100%/contain no-repeat;mask:var(--m) 50% 100%/contain no-repeat}
+@media (max-width:640px){.gente{width:auto;margin:14px -14px 40px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .gente{--m:url(img/gente-luz.webp?v=3)}}
+:root[data-theme=dark] .gente{--m:url(img/gente-luz.webp?v=3)}
 /* Barra del Plan SAG, igual a la de las otras webs del Plan */
 .planbar{flex:none;position:relative;z-index:10;background:#1C1A14;color:#F4F0E6;border-bottom:3px solid #4A7C3F;font-family:Saira,"Arial Narrow",Arial,sans-serif;font-weight:500;font-size:14px;line-height:1}
 .pb-in{height:41px;display:flex;align-items:center;gap:4px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));overflow-x:auto;scrollbar-width:none;white-space:nowrap}
@@ -264,7 +265,7 @@ h1{text-transform:uppercase;letter-spacing:.02em}
 <header class="ent">
 <nav class="nav ui" aria-label="Otras láminas"><a href="https://surtecto.github.io/proceso-historico-giles/">La línea histórica</a><a href="https://surtecto.github.io/WEB-Plan-SAG-V3/#educacion">Aula del Plan</a></nav>
 <h1>San Andrés de Giles, su geosuelo</h1>
-<div class="gente" role="img" aria-label="Grabado: gente de distintas edades sentada en un banco, muy junta, apoyada una en otra. Dos comparten un mate, una mujer sostiene a un chico dormido, una vieja tiene las manos abiertas sobre la falda. Debajo de los pies no hay nada dibujado."></div>
+<div class="gente" role="img" aria-label="Grabado: dieciséis personas de un pueblo de hoy, muy juntas alrededor de un banco, apoyadas unas en otras. Un muchacho en silla de ruedas, un chico abrazado a un perro, dos jóvenes con una guitarra, un hombre en ropa de trabajo con un bebé en brazos, una enfermera, una nena de jardín, chicos de guardapolvo, una embarazada que pasa un mate, un pibe con camiseta de fútbol, una abuela a la que una nena le habla al oído, un viejo que abraza a una joven. Son de rasgos, pieles y edades distintas. Debajo de los pies no hay nada dibujado."></div>
 <p class="nota">El suelo no está dibujado. La gente es imaginada (IA, 2026).</p>
 </header>
 <div class="cuerpo">
