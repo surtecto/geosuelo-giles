@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>San Andrés de Giles, su geosuelo</title>
+<meta name="description" content="Una mirada geográfica del partido de San Andrés de Giles: relieve, clima, hidrografía, suelos, vegetación, poblamiento, población, circulación y uso del suelo rural, con capas que se prenden, se apagan y se cruzan.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="San Andrés de Giles, su geosuelo">
+<meta property="og:description" content="Los pueblos, su gente, habitando un territorio. Relato, mapa con capas que se cruzan y una pestaña por tema.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..700;1,400..700&family=Saira:wdth,wght@50..125,300..700&family=Saira+Stencil+One&display=swap">
+<style>
+:root{--paper:#F5F5F0;--sheet:#FBFBF8;--panel:#EEEEEA;--ink:#23264F;--ink-2:#585B83;--line:#C9CAD6;--line-2:#DCDDE5;--diazo:#2F3489;--carmin:#B3203E;--c1:#3F6FB8;--c2:#2E8B57;--c3:#C07F00;--arb:#1F5A3A;--agua:#2D5FA5;--neutro:#C9CAD6;--bajo:122,138,204;--alto:251,251,248;--halo:#FBFBF8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#0F2D4B;--sheet:#11335A;--panel:#0C2742;--ink:#EAF2F9;--ink-2:#A7C1D8;--line:#2E5378;--line-2:#244668;--diazo:#D8E8F6;--carmin:#FF9BB0;--c1:#4E8FE0;--c2:#3FA36A;--c3:#D08A10;--arb:#8FE0B0;--agua:#AACDFF;--neutro:#48698B;--bajo:8,27,48;--alto:44,96,146;--halo:#0C2742;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#0F2D4B;--sheet:#11335A;--panel:#0C2742;--ink:#EAF2F9;--ink-2:#A7C1D8;--line:#2E5378;--line-2:#244668;--diazo:#D8E8F6;--carmin:#FF9BB0;--c1:#4E8FE0;--c2:#3FA36A;--c3:#D08A10;--arb:#8FE0B0;--agua:#AACDFF;--neutro:#48698B;--bajo:8,27,48;--alto:44,96,146;--halo:#0C2742;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.62 Alegreya,Georgia,serif;overflow-wrap:break-word}
+a{color:var(--diazo);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--carmin);outline-offset:2px}
+h1,h2{font-family:"Saira Stencil One",Saira,sans-serif;font-weight:400;color:var(--diazo);text-wrap:balance;margin:0}
+h1{font-size:clamp(2.5rem,5vw,4.25rem);line-height:1}
+h2{font-size:clamp(1.6rem,2.6vw,2.25rem);line-height:1.12;margin-bottom:1.1rem}
+h3{font:600 1.05rem/1.3 Saira,sans-serif;margin:0 0 .4rem}
+.ui,button,select,input,table,figcaption,summary,.chart text,#mapa text,.ley{font-family:Saira,system-ui,sans-serif}
+p{margin:0 0 1.1em;max-width:36em}
+.lamina{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr)}
+.texto{padding:0 clamp(20px,4vw,64px)}
+.cap{padding:0}.blk{padding:9vh 0 10vh}.blk+.blk{border-top:1px solid var(--line-2)}.nota{font:400 .86rem/1.42 Saira,sans-serif;color:var(--ink-2);margin:8px 0 0;max-width:none}.parte{border-top:3px solid var(--diazo);margin-top:4vh}.parte p{font-weight:600;font-size:1rem;color:var(--diazo);margin:10px 0 0}.indice{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;border-top:1px solid var(--line);padding-top:16px;margin-top:2rem;font-size:1rem}.indice b{display:block;font-weight:600;margin-bottom:4px}.indice a{display:block;padding:4px 0;text-decoration:none}.indice a:hover{text-decoration:underline}
+.cap:first-child .blk{min-height:100vh;padding-top:clamp(28px,7vh,90px)}
+.lead{font-size:1.32rem;line-height:1.5}
+.nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.95rem;margin-bottom:clamp(20px,5vh,56px)}
+.nav a{padding:6px 0}
+.mapa{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--panel);border-left:1px solid var(--line)}
+.lienzo{position:relative;flex:1;min-height:0;overflow:hidden}
+#mapa{display:block;width:100%;height:100%;cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.zoomed #mapa{touch-action:none}
+.zoom{position:absolute;right:12px;top:12px;display:grid;gap:4px}
+button{font-size:.95rem;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:3px;cursor:pointer;min-height:36px;padding:4px 12px}
+button:hover{border-color:var(--diazo)}
+button[aria-pressed=true]{background:var(--diazo);color:var(--sheet);border-color:var(--diazo)}
+.zoom button{width:40px;height:40px;padding:0;font-size:1.25rem;line-height:1}
+.vistas{display:flex;gap:4px;padding:8px 12px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:thin;flex:none}
+.vistas button{white-space:nowrap;flex:none;padding:4px 9px;font-size:.88rem}
+.pie{flex:none;padding:10px 14px 12px;border-top:1px solid var(--line);background:var(--sheet);font-size:.92rem;line-height:1.4;min-height:6.6em}
+.pie b{font-weight:600}
+.ley{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-bottom:6px;color:var(--ink-2);font-size:.88rem}
+.ley i{display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:6px;vertical-align:-2px}
+.ley i.l{height:0;border-top:3px solid;border-radius:0;vertical-align:4px;width:20px}
+.ley i.r{border-radius:50%}
+.fig+p,.fig+.tabla,.fig+.fig{margin-top:1.6em}
+.ley.larga{font-size:.8rem;gap:2px 10px}.ley.larga i{width:11px;height:11px;margin-right:4px}
+.escala{position:absolute;left:14px;bottom:12px;font-size:.82rem;color:var(--ink);pointer-events:none;text-shadow:0 0 3px var(--halo),0 0 3px var(--halo)}
+.escala span{display:block;border:1.5px solid var(--ink);border-top:0;height:6px;margin-top:2px}
+#mapa text{fill:var(--ink);font-size:calc(var(--u)*13px);font-weight:500;paint-order:stroke;stroke:var(--halo);stroke-width:calc(var(--u)*3.5px);stroke-linejoin:round;pointer-events:none}
+#mapa text.a{fill:var(--agua);font-style:italic;font-weight:500}
+#mapa text.m{fill:var(--ink-2);font-size:calc(var(--u)*13px);font-weight:400}
+#mapa path,#mapa line{vector-effect:non-scaling-stroke;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#mapa .g{display:none}
+.lim{stroke:var(--diazo);stroke-width:2.2}
+.vec{stroke:var(--ink-2);stroke-width:1;stroke-opacity:.55}
+.cur{stroke:var(--agua)}
+.rie{stroke:var(--ink);stroke-width:2;stroke-dasharray:7 4}
+.rut{stroke:var(--carmin);stroke-width:2}
+.sec{stroke:var(--carmin);stroke-width:1.3;stroke-opacity:.8}.vcn{stroke:var(--ink-2);stroke-width:.8;stroke-opacity:.75}.agu{stroke:var(--agua)}.zan{stroke:var(--agua);stroke-width:1.1;stroke-dasharray:3 3}#mapa .lgn{fill:var(--agua);stroke:var(--agua);stroke-width:1}.mod{stroke:var(--agua);stroke-width:.7;stroke-opacity:.5;stroke-dasharray:1 3}.vie{stroke:var(--diazo);stroke-width:5;stroke-opacity:.8}
+.cam{stroke:var(--c3);stroke-width:2.2}
+.men{stroke:var(--diazo);stroke-width:1;stroke-opacity:.75}
+#mapa .pag{stroke:var(--diazo);stroke-width:1.6;cursor:pointer}
+#mapa .pag.on{stroke:var(--carmin);stroke-width:3.5}
+.gota{stroke:var(--carmin);stroke-width:3}
+.rum{stroke:var(--carmin);stroke-width:2}
+.pt{r:calc(var(--u)*3px);fill:var(--diazo);stroke:var(--halo);stroke-width:calc(var(--u)*1px)}
+.pt.p{fill:var(--carmin)}
+.lug{r:calc(var(--u)*3.6px);fill:var(--ink);stroke:var(--halo);stroke-width:calc(var(--u)*1.5px)}
+.pob{fill:var(--c1);fill-opacity:.72;stroke:var(--halo);stroke-width:calc(var(--u)*2px)}
+.yo{r:calc(var(--u)*7px);fill:var(--carmin);stroke:var(--halo);stroke-width:calc(var(--u)*2.5px)}
+#lienzo.chico [data-g=agT]{visibility:hidden}
+.chico #mapa[data-v=cuencas] [data-g=lug] text,.chico #mapa .men2,.chico #mapa[data-v=suelos] [data-g=lug]{visibility:hidden}
+.lienzo,.pie{--paper:#F5F5F0;--sheet:#FBFBF8;--panel:#EEEEEA;--ink:#23264F;--ink-2:#585B83;--line:#C9CAD6;--line-2:#DCDDE5;--diazo:#2F3489;--carmin:#B3203E;--c1:#3F6FB8;--c2:#2E8B57;--c3:#A86A00;--agua:#1F5FB4;--halo:#FBFBF8;--curva:#8A5A2B;--rn:#C4202F;--rp:#E07A1F;--ct:#8A5A2B;--cv:#6B6257;--ga:#16161A;--ho:#C8202D;--co:#5A3D8A}
+.lienzo{background:#E9E9E5;color:var(--ink);color-scheme:light}
+.bcap{position:absolute;left:12px;top:12px;z-index:2;font-weight:600;min-height:40px}
+.panel{position:absolute;left:12px;top:60px;z-index:4;width:min(286px,calc(100% - 24px));max-height:calc(100% - 72px);overflow:auto;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:12px 14px;font:400 .92rem/1.4 Saira,sans-serif;box-shadow:0 4px 18px rgba(20,24,60,.18)}
+.panel[hidden],#fijo[hidden]{display:none}
+.panel h3{margin:0 0 6px;font-size:1rem}.panel label.s{display:block;margin:8px 0 2px;font-weight:600}.panel select{width:100%}.panel input[type=range]{width:100%}
+.panel p{margin:4px 0 0;font-size:.84rem;color:var(--ink-2);max-width:none}
+#pX{position:absolute;right:8px;top:8px;width:36px;padding:0}
+#capas fieldset{border:0;border-top:1px solid var(--line-2);margin:8px 0 0;padding:4px 0 0}#capas legend{font-weight:600;padding:6px 8px 0 0;font-size:.86rem;float:left;width:100%}#capas label{display:flex;gap:8px;align-items:center;min-height:30px;clear:both;cursor:pointer}
+#capas input{accent-color:var(--diazo);width:17px;height:17px;margin:0}.mu{margin-left:auto;display:flex;gap:4px;align-items:center}
+.mu i{display:inline-block;width:10px;height:10px;border-radius:2px}.mu i.l{width:18px;height:0;border-top:3px solid;border-radius:0}.mu i.r{border-radius:50%}.mu i.d,.ley i.l.d{border-top-style:dashed;border-top-width:2px}.mu i.f,.ley i.l.f{border-top-width:1.5px}
+#fijo,#irCru{width:100%;margin-top:8px}
+.punto{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin:6px 0 0;font-size:.86rem}.punto dt{color:var(--ink-2)}.punto dd{margin:0;font-weight:500}
+.cla{border:0;background:none;min-height:24px;padding:1px 2px;font-size:inherit;color:inherit;border-radius:2px;text-align:left}.cla:disabled{cursor:default;color:inherit}button.cla[aria-pressed=true]{background:none;color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;font-weight:600}.ley em{font-style:normal;font-weight:600;color:var(--ink);width:100%}
+.ley{background:transparent}.pie{background:#FBFBF8;color:#23264F}
+.cru th i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}.cru{font-size:.84rem}.cru th,.cru td{padding:3px 5px;vertical-align:middle}.cru thead th{vertical-align:bottom;min-width:50px;font-weight:500}.cru tbody th{font-weight:500;min-width:96px}
+.cru td[data-c]{background:color-mix(in srgb,var(--c1) var(--p),transparent);padding:0}.cru td button{border:0;background:none;width:100%;min-height:30px;padding:3px 6px;text-align:right;font-size:inherit;border-radius:0;font-variant-numeric:tabular-nums}.cru td button:hover{outline:2px solid var(--diazo);outline-offset:-2px}.cru td.on{background:var(--carmin)}.cru td.on button{color:var(--sheet);font-weight:600}.cru tfoot th,.cru tfoot td{font-weight:600}
+.ap{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.ap button{font-size:.88rem}
+.cru2{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}.cru2 label{font:600 .9rem Saira,sans-serif}.cru2 select{width:100%;display:block;margin-top:3px}
+.cur2{stroke:var(--curva);stroke-width:.8;stroke-opacity:.75}
+#mapa .ag0{stroke-width:2.2}#mapa .ag1{stroke-width:1.6;stroke-dasharray:6 4}#mapa .ag2{stroke-width:.9;stroke-opacity:.8}
+.cm-n{stroke:var(--rn);stroke-width:3}.cm-p{stroke:var(--rp);stroke-width:2.6}.cm-q{stroke:var(--rp);stroke-width:1.8}.cm-t{stroke:var(--ct);stroke-width:1.8}.cm-v{stroke:var(--cv);stroke-width:1}.cm-x{stroke:var(--cv);stroke-width:1;stroke-dasharray:3 4}
+.act{r:calc(var(--u)*3.2px);fill:var(--ga);stroke:var(--halo);stroke-width:calc(var(--u)*.9px)}.act.h{fill:var(--ho)}.act.f{fill:var(--co);r:calc(var(--u)*4.4px)}.edi{r:calc(var(--u)*1.5px);fill:var(--ink);fill-opacity:.75}
+figure{margin:1.8em 0;max-width:660px}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+figcaption{font-size:.88rem;line-height:1.42;color:var(--ink-2);margin-top:8px}
+.fig{background:var(--sheet);border:1px solid var(--line);padding:16px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-family:Saira,sans-serif;font-size:.95rem;margin-bottom:10px}
+.ctl label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select{font-size:1rem;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:3px;min-height:38px;padding:4px 8px;max-width:100%}
+input[type=range]{accent-color:var(--diazo);width:min(230px,60vw);height:32px}
+.chart{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--ink-2);font-size:13px}
+.chart text.v{fill:var(--ink);font-weight:600}
+.eje{stroke:var(--line);stroke-width:1}
+details{margin-top:10px;font-size:.92rem}summary{cursor:pointer;color:var(--ink-2);min-height:28px}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:.92rem;line-height:1.35;font-variant-numeric:tabular-nums;width:100%}
+th,td{text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid var(--line-2);vertical-align:top}th{font-weight:600}
+td.n,th.n{text-align:right}
+.pags{display:grid;gap:0;border-top:1px solid var(--line);max-width:660px}
+.pags details{margin:0;border-bottom:1px solid var(--line);font-size:1.08rem}
+.pags summary{font-size:1rem;color:var(--ink);padding:9px 0;display:block}
+.pags summary::-webkit-details-marker{display:none}
+.pags summary b{font-weight:600}.pags summary span{float:right;color:var(--ink-2)}
+.barra{display:flex;gap:2px;height:14px;margin-top:6px;clear:both}
+.barra i{display:block;border-radius:2px}
+.pags p{margin:.2em 0 1em}
+ul.no{padding-left:1.1em;max-width:36em;margin:0 0 1.4em}ul.no li{margin-bottom:.6em}
+.fu{font-size:1rem;line-height:1.5}
+.fu li{margin-bottom:.55em}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--paper);font:500 .9rem/1.35 Saira,sans-serif;padding:6px 10px;border-radius:3px;max-width:240px;display:none}
+.err{padding:20px}
+@media (max-width:900px){
+ body{font-size:1.0625rem}
+ .lamina{display:flex;flex-direction:column}
+ .mapa{order:-1;height:52vh;height:52dvh;border-left:0;border-bottom:1px solid var(--line);z-index:3}
+ .zoom{top:auto;bottom:8px;right:8px;grid-auto-flow:column}
+ .pie{min-height:0;max-height:7.4em;overflow:auto;padding:6px 12px 8px}
+ .vistas{padding:6px 10px}
+ .blk{padding:6vh 0 7vh}.cap:first-child .blk{min-height:0;padding-top:20px}
+ .nav{margin-bottom:26px}.pie{display:flex;flex-direction:column}.pie .ley{order:2;margin:4px 0 0}.bcap{left:8px;top:8px;min-height:36px}.panel{left:8px;top:48px;max-height:calc(100% - 56px);width:calc(100% - 16px)}
+ html{scroll-padding-top:54vh}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{.mapa{position:static;height:60vh}}
+[hidden]{display:none!important}
+:root{--bh:47px}
+html{scroll-padding-top:calc(var(--bh) + 18px)}
+.tabs{position:sticky;top:0;z-index:6;height:var(--bh);display:flex;align-items:stretch;overflow-x:auto;background:var(--paper);border-bottom:1px solid var(--line);padding:0 clamp(8px,1.4vw,20px);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;padding:0 10px;font-size:.94rem;color:var(--ink);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}
+.tabs a:hover{border-bottom-color:var(--line)}
+.tabs a[aria-current]{color:var(--diazo);font-weight:600;border-bottom-color:var(--diazo)}
+.tabs a:focus-visible{outline-offset:-3px}
+.tabs i{flex:none;width:1px;margin:13px 8px;background:var(--line)}
+.mapa{top:var(--bh);height:calc(100vh - var(--bh));height:calc(100dvh - var(--bh))}
+.cap .blk,.cap:first-child .blk{min-height:0;padding:clamp(34px,6vh,64px) 0 clamp(44px,8vh,84px)}
+.cap+.cap .blk:first-child{border-top:1px solid var(--line-2)}
+.sigue{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:18px 0 48px;font-weight:600}.sigue a{padding:8px 0}
+.b2{display:none;left:88px;font-weight:500}
+body[data-tab=tierra] .mapa{display:none}body[data-tab=tierra] .lamina{display:block}
+body[data-tab=mapa]:not(.dos) .lamina{display:block}body[data-tab=mapa]:not(.dos) .texto{display:none}body[data-tab=mapa]:not(.dos) .mapa{border-left:0}
+body[data-tab=mapa] .b2{display:block}body[data-tab=mapa] .sigue{display:none}
+body[data-tab=tierra] .texto{padding:0}
+.tierra .ent{padding:clamp(20px,4vh,44px) clamp(20px,5vw,72px) 0}.tierra .nav{margin-bottom:clamp(16px,3vh,32px)}
+.tierra h1{font-size:clamp(2.5rem,6.2vw,5.4rem);max-width:12em}
+.tierra .ent .nota{max-width:46em}
+.cuerpo{max-width:calc(37em + 40px);margin:0 auto;padding:clamp(34px,7vh,76px) 20px 40px;font-size:1.19rem}
+.cuerpo h2{margin-top:clamp(48px,9vh,92px)}.cuerpo figure{margin:2em 0;max-width:none}
+.ir{display:flex;flex-wrap:wrap;gap:4px 22px;font:500 .98rem/1.4 Saira,sans-serif}.ir a{padding:6px 0}
+body[data-tab=tierra] .sigue{max-width:calc(37em + 40px);margin:0 auto;padding-left:20px;padding-right:20px}
+.seg{display:inline-flex;flex-wrap:wrap}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:3px 0 0 3px;margin-left:0}.seg button:last-child{border-radius:0 3px 3px 0}
+.ctl button{font-size:.92rem}.ctl output{display:inline-block;min-width:2.6em;font-weight:600;font-variant-numeric:tabular-nums}
+.res{font-size:.98rem;line-height:1.42;font-weight:500;margin:10px 0 0;max-width:none;min-height:2.84em}
+.guia{stroke:var(--ink);stroke-width:1;display:none;pointer-events:none}.mes{fill:var(--ink);fill-opacity:.08}
+#gDia,#gLlu,#gCic,#gHor{touch-action:pan-y}
+.aro{fill:none;stroke:var(--line);stroke-width:1}
+.rosas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.rosas button{display:grid;justify-items:center;gap:1px;padding:10px 4px 8px;line-height:1.25}.rosas button svg{width:100%;max-width:150px;height:auto;overflow:visible}.rosas button text{font-size:12px;fill:var(--ink-2)}.rosas button span{font-size:.84rem;color:var(--ink-2)}
+.rosas button[aria-pressed=true]{background:var(--sheet);color:var(--ink);border-color:var(--diazo);box-shadow:inset 0 0 0 1px var(--diazo)}
+#lRos{margin:10px 0 0}
+#soplo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+#mapa path.pet{stroke:#FBFBF8;stroke-width:1.5;fill-opacity:.9;cursor:pointer}#mapa path.pet.on{stroke:#23264F;stroke-width:2.5;fill-opacity:1}
+#mapa .g[data-g=vie] text.rv{font-size:13px;font-weight:600;stroke-width:3.5px}#mapa .g[data-g=vie] text.s{font-weight:500;font-size:12.5px}#mapa .sol{fill:#F2B632;stroke:#8A5A00;stroke-width:1.5}#mapa .aro{stroke:#23264F;stroke-opacity:.28;vector-effect:non-scaling-stroke}
+.tiempo{flex:none;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 14px;border-top:1px solid #C9CAD6;background:#FBFBF8;color:#23264F;font-size:.92rem;color-scheme:light;--ink:#23264F;--sheet:#FBFBF8;--line:#C9CAD6;--diazo:#2F3489}
+.tiempo input{flex:1 1 120px;min-width:90px;width:auto}.tiempo b{min-width:6em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:900px){
+ .mapa{top:var(--bh);height:50vh;height:50dvh}html{scroll-padding-top:calc(50vh + var(--bh) + 12px)}
+ body[data-tab=tierra]{--t:0}body[data-tab=mapa]:not(.dos) .mapa{height:calc(100vh - var(--bh));height:calc(100dvh - var(--bh))}
+ body[data-tab=clima] .mapa{height:56vh;height:56dvh}
+ .cuerpo{font-size:1.09rem}.b2{left:80px}
+ .rosas{grid-template-columns:1fr 1fr}
+ .tiempo{padding:6px 10px;gap:4px 8px}.tiempo button{padding:4px 8px;font-size:.86rem}.tiempo b{min-width:5.4em}.tiempo .seg button{padding:4px 6px}
+}
+html:has(body[data-tab=tierra]){scroll-padding-top:calc(var(--bh) + 14px)}
+@media (min-width:901px){body[data-tab=clima] .lamina{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.lienzo{background:#F0F0ED}
+.gente{height:max(280px,27.02vw);margin:clamp(10px,2vh,28px) calc(-1*clamp(20px,5vw,72px)) clamp(80px,15vh,170px);background:var(--ink);--m:url(img/gente-tinta.webp);-webkit-mask:var(--m) 50% 100%/cover no-repeat;mask:var(--m) 50% 100%/cover no-repeat}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .gente{--m:url(img/gente-luz.webp)}}
+:root[data-theme=dark] .gente{--m:url(img/gente-luz.webp)}
+</style>
+</head>
+<body>
+<nav class="tabs ui" id="tabs" aria-label="Partes de la web"><a href="#tierra" data-ir="tierra">La tierra</a><a href="#mapa-tab" data-ir="mapa">Mapa</a><i aria-hidden="true"></i><a href="#relieve" data-ir="relieve">Relieve</a><a href="#clima" data-ir="clima">Clima</a><a href="#agua" data-ir="agua">Agua</a><a href="#suelos" data-ir="suelos">Suelos</a><a href="#vida" data-ir="vida">Vegetación</a><i aria-hidden="true"></i><a href="#huellas" data-ir="huellas">Poblamiento</a><a href="#gente" data-ir="gente">Población</a><a href="#rieles" data-ir="rieles">Circulación</a><a href="#rural" data-ir="rural">Uso rural</a><i aria-hidden="true"></i><a href="#riesgos" data-ir="riesgos">Ambiente</a><a href="#horizonte" data-ir="horizonte">Paisaje</a><a href="#pagos" data-ir="pagos">Ordenamiento</a><a href="#fuentes" data-ir="fuentes">Fuentes</a></nav>
+<div class="lamina">
+<main class="texto">
+
+<section class="tierra" id="tierra" data-tab="tierra">
+<header class="ent">
+<nav class="nav ui" aria-label="Otras láminas"><a href="https://surtecto.github.io/proceso-historico-giles/">La línea histórica</a><a href="https://surtecto.github.io/WEB-Plan-SAG-V3/#educacion">Aula del Plan</a></nav>
+<h1>San Andrés de Giles, su geosuelo</h1>
+<div class="gente" role="img" aria-label="Grabado: gente de distintas edades sentada en un banco, muy junta, apoyada una en otra. Dos comparten un mate, una mujer sostiene a un chico dormido, una vieja tiene las manos abiertas sobre la falda. Debajo de los pies no hay nada dibujado."></div>
+<p class="nota">El suelo no está dibujado. La gente es imaginada (IA, 2026).</p>
+</header>
+<div class="cuerpo">
+<p class="lead">Se dice que acá no hay nada que ver, que es todo chato. Y quizás sea porque miramos el campo y nos olvidamos de quién lo pisa. Geosuelo no es la tierra que mide el agrimensor ni la que analiza el laboratorio, y tampoco la suma del relieve, el agua y los caminos. Son los pueblos, su gente, habitando un territorio.</p>
+<p>La palabra nos viene de leer a Rodolfo Kusch. «Detrás de toda cultura está siempre el suelo», escribió en <i>Geocultura del hombre americano</i>, y enseguida se ocupaba de sacarnos la imagen fácil: no hablaba del suelo puesto ahí, no era la calle, ni la pampa, ni el altiplano. Es otra cosa, un lastre, un punto de apoyo que no se deja fotografiar porque no se lo ve. Un suelo que «no es ni cosa, ni se toca, pero que pesa» (1976, pág. 74).</p>
+<p>¿Y dónde pesa entonces? En la gente. En el modo de saludar, en la silla que se saca a la vereda, en el que se fue a trabajar a otra parte y dice «allá» cuando habla de su casa. Ningún mapa de los que siguen lo muestra. Pesa también en nosotros, que creemos estar mirando a Giles desde afuera y ya lo pensamos desde algún lado.</p>
+<p>Por eso primero están los nombres: Azcuénaga, Cucullú, Villa Ruiz, Solís, Villa Espil, Tuyutí, Espora, Heavy, Franklin, y la ciudad. Lo demás que se cuenta en esta web, la lluvia, la loma, la cañada, el riel, es aquello con lo que esa gente se las fue arreglando para estar. Y también lo que la fue haciendo.</p>
+<p>En 1952 un geógrafo francés, Éric Dardel, publicó un libro breve que pasó casi inadvertido, <i>El hombre y la tierra</i>. Decía allí que antes de la geografía que se estudia hay otra, la que se hace al andar, al sembrar, al tener miedo de una tormenta o ganas de volver. A esa relación que cada uno trae puesta la llamó geograficidad. No es un tema más de la geografía, es de donde sale.</p>
+<p>Kusch y Dardel no pensaron lo mismo ni desde el mismo lugar, pero los dos desconfiaban de una tierra sin nadie. Intentamos entonces seguir a Dardel por estos pagos, y en su mismo orden: la distancia, la tierra, el agua, el aire, lo construido y, recién al final, el paisaje. No para explicar Giles. Para acercarnos.</p>
+
+<h2 id="t-distancia">Lejos, cerca, después de la lluvia</h2>
+<p>El espacio de la geometría es igual en todas partes, no tiene arriba ni barro. El de la geografía, dirá Dardel, tiene horizonte, color, dirección. Entre Tuyutí y la ciudad hay en el plano una cantidad de kilómetros, siempre la misma, y hay otra en el camino de tierra, que depende de si llovió. Una cosa es estar a cien kilómetros de Buenos Aires y otra es estar a mano de Buenos Aires. Lo segundo cambió varias veces en doscientos años sin que el suelo se moviera un metro: con la posta, con el riel, con la ruta.</p>
+<p>Y cada lugar tiene a mano a otros. Solís está al lado de Exaltación de la Cruz, Villa Espil de Luján, Franklin de Suipacha y de Mercedes. La región no nos rodea como un marco, nos tironea.</p>
+<p class="ir"><a href="#huellas">Los caminos y las postas</a> <a href="#rieles">Los rieles y las rutas</a></p>
+
+<h2 id="t-tierra">Lo que sostiene no está quieto</h2>
+<p>«La tierra como realidad telúrica no es estática», escribe (Dardel, 2013, pág. 75). En otra parte haría falta una montaña para entenderlo. Acá alcanza con saber de dónde vino lo que pisamos: lo trajo el viento, del sudoeste, en tiempos más fríos y más secos, grano por grano, y el pasto lo fue sujetando hasta hacerlo suelo. Estamos parados sobre un polvo que se detuvo.</p>
+<p>Después el agua le fue abriendo surcos, y de ese trabajo quedaron las lomas. Son cuarenta metros entre lo más alto y lo más bajo, repartidos en tanta distancia que el ojo no los ve pero las piernas sí, y el caballo, y el tractor cuando se inclina apenas. Para el lado del Paraná el mismo suelo se va quebrando hasta terminar en barranca. Para el lado del Salado se acuesta, y el agua ya no sabe para dónde ir. Giles está en el medio de esos dos modos de la llanura, y el que cruza el partido de Heavy a Villa Ruiz pasa del uno al otro sin que ningún cartel se lo avise.</p>
+<p>Y abajo de la tierra que se ve hay otra: la tosca donde golpea la pala, la arcilla que el horno vuelve ladrillo. Una tierra que resiste y una que se deja hacer.</p>
+<p class="ir"><a href="#relieve">Relieve y geología</a> <a href="#suelos">Los suelos, uno por uno</a></p>
+
+<h2 id="t-agua">El agua, que va y que espera</h2>
+<p>El agua es lo que se mueve en una tierra que parece quieta. Dentro del partido nacen arroyos que se van para tres lados, al Areco, al de la Cruz, al Luján, y casi ninguno viene de otra parte. Eso es ser cabecera: el agua empieza acá. Un poco más allá el Areco ya es río, con puente y con historias, y el Luján atraviesa ciudades que lo reciben con miedo cada vez que llueve fuerte. Nosotros los conocemos de chicos.</p>
+<figure><img src="img/arroyo-1964.jpg" width="900" height="515" alt="El arroyo de Giles con barrancas de pasto y caballos pastando en la orilla" loading="lazy"><figcaption>El arroyo de Giles, 1964. Digesto Gilense, archivo municipal.</figcaption></figure>
+<p>Pero hay otra agua que no va a ningún lado. Se queda en las cubetas del oeste, redonda, sin apuro, hasta que el sol se la lleva o la tierra la toma. Para el que tiene que cosechar es un problema. Para el chajá es la casa. Y hay una tercera, que no se ve y sostiene a las dos, la napa, que sube y baja debajo de los pies como si el campo respirara.</p>
+<p class="ir"><a href="#agua">Las cuencas y los arroyos</a> <a href="#cubetas">El agua que no se va</a></p>
+
+<h2 id="t-aire">El cielo ocupa más lugar que el suelo</h2>
+<p>En la llanura el aire no es lo que queda arriba, es casi todo. Dardel lo llama «un espacio portador donde flotan las nubes, de donde cae la lluvia» (2013, pág. 85). Acá la tormenta se ve venir una hora antes, se la mira, se la discute, se entra la ropa. El tiempo tiene dirección: del norte viene el calor pegajoso, del este la humedad, del sudoeste ese viento que limpia todo y deja la noche helada.</p>
+<p>Y tiene vuelta. En diciembre hay cuatro horas y media más de luz que en junio, y esas horas cambian la vereda, la siesta, a qué hora se junta la gente. El otoño moja los caminos, el invierno descubre las casas que el maíz tapaba, la primavera llega con viento. Un año, sin embargo, no repite al otro: hay años de agua y años de seca, y se los recuerda por eso, como a la gente. ¿Cuánto de lo que somos es esperar que llueva?</p>
+<p class="ir"><a href="#clima">Las estaciones, los vientos y los años</a></p>
+
+<h2 id="t-obra">Lo que hicieron las manos</h2>
+<p>Está también el espacio construido, la «obra del hombre» (2013, pág. 86). No es lo contrario de la tierra, muchas veces es la misma tierra puesta de pie: el ladrillo salió de este suelo, se quemó acá nomás, y volvió como iglesia, como almacén, como tapial. Un monte también es construcción. En una llanura de pasto, plantar unos árboles alrededor de una casa es decir acá, y que se vea de lejos.</p>
+<p>Después vino el alambre y dibujó otra cosa encima. El camino dejó de buscar el bajo por donde se podía pasar y empezó a doblar en ángulo recto. La vía cosió unos pueblos y dejó a otros mirando. Y cuando el tren se fue quedaron el andén, el galpón, el nombre, y el pueblo alrededor de algo que ya no pasa.</p>
+<figure><img src="img/estacion-tuyuti.jpg" width="880" height="660" alt="La estación Tuyutí, con un caballo a la sombra junto al andén y la vía tapada de pasto" loading="lazy"><figcaption>Estación Tuyutí, 2007. Foto de <a href="https://commons.wikimedia.org/wiki/File:Tuyuti_cgba.jpg">Gustavo Durante</a>, CC BY-SA 4.0.</figcaption></figure>
+<p>Hoy lo que más se construye en el campo son galpones, y de noche se ven sus luces donde antes no había ninguna. También eso es Giles, aunque no salga en las fotos.</p>
+<p class="ir"><a href="#gente">Dónde vive la gente</a> <a href="#rural">Lo que se hace en el campo</a></p>
+
+<h2 id="t-paisaje">Todo eso junto y alguien adentro</h2>
+<p>El paisaje no es la suma. Uno no ve primero el suelo, después el arroyo y después el galpón. Llega todo a la vez, con un olor, una hora, un ánimo, y recién más tarde, si hace falta, lo separa. Por eso para Dardel el paisaje no está hecho para mirarlo, es el modo en que alguien está metido en el mundo. El mismo potrero a las siete de la mañana es un trabajo para uno, un atajo para otro, y para el que volvió después de treinta años es otra cosa que quizás no tenga nombre.</p>
+<p>Desde la ruta esto parece vacío. Es que el que pasa mira por encima, y acá lo que vive está abajo, entre una loma y la siguiente, a tres kilómetros o menos. Hay que bajarse. El horizonte no es el final de lo que hay, es hasta donde llega uno, y se corre cuando caminamos.</p>
+<p class="ir"><a href="#horizonte">Pararse a mirar</a> <a href="#limite">¿Y dónde termina Giles?</a></p>
+
+<h2 id="t-saber">Y sin embargo medir</h2>
+<p>Ahora, lo que sigue está lleno de hectáreas, milímetros y grados. ¿No es justo lo contrario? Dardel sabía que «la geografía, por su posición, no puede evitar debatirse entre el conocimiento y la existencia» (2013, pág. 170). No creo que haya que elegir. Que un suelo tenga una serie, un número y una clase no le quita nada al que lo aró toda la vida; y a veces ayuda a entender por qué ese rincón nunca le rindió. El problema empieza cuando el número contesta antes de que alguien haya preguntado.</p>
+<p>El mapa está entonces para eso, para llevarle preguntas. Se prenden y se apagan sus capas, se las cruza, se toca un punto y dice lo que sabe de ese lugar. Lo que no sabe, que es mucho, lo sabe el que vive ahí.</p>
+<p class="ir"><a href="#mapa-tab">Abrir el mapa</a></p>
+<p class="nota">Las citas son de Éric Dardel, <i>El hombre y la tierra. Naturaleza de la realidad geográfica</i> (Biblioteca Nueva, 2013; el original francés es de 1952), tomadas de la <a href="https://revistas.upn.edu.co/index.php/anekumene/article/download/8020/6300/19803">reseña de Oscar David Gómez Maury</a> en la revista <i>Anekumene</i>.</p>
+</div></section>
+
+<section class="cap" id="situacion" data-tab="relieve"><div class="blk" data-v="situacion">
+<h2>¿Dónde es acá?</h2>
+<p>En el mapa es fácil: 34 grados y medio de latitud sur, 59 y medio de longitud oeste, unos cien kilómetros al oeste de Buenos Aires. Son 113.500 hectáreas, 1.135 kilómetros cuadrados, y alrededor seis vecinos, San Antonio de Areco, Carmen de Areco, Suipacha, Mercedes, Luján y Exaltación de la Cruz.</p>
+<p>Pero la posición no dice la situación. La situación es con qué se está en relación. Giles está en la Pampa Ondulada, la parte de la llanura que el agua fue cortando de sudoeste a noreste en su camino al Paraná, y dentro de ella ocupa un lugar raro: ni la costa ni el interior, ni la barranca ni el llano sin salida que empieza del otro lado, hacia el Salado. Es el tramo alto de tres cuencas, las nacientes. Y a la vez es el borde de otra cosa, el último partido que la ciudad grande todavía no alcanzó del todo y que ya la siente llegar por la ruta.</p>
+</div></section>
+
+<section class="cap" id="relieve" data-tab="relieve"><div class="blk" data-v="relieve">
+<h2>Relieve: una llanura que se inclina</h2>
+<p>Llamamos llanura a esto que no es del todo llano. Entre las lomas del oeste y el bajo donde el arroyo de Giles le entrega el agua al Areco hay unos cuarenta metros de diferencia, repartidos en tantos kilómetros que el ojo no los cuenta. El partido entero se va volcando hacia el noreste. Por Heavy y por Tuyutí andamos a cincuenta y pico de metros sobre el mar; en Solís ya bajamos a cuarenta, en Villa Ruiz a poco más de treinta, y al llegar al Areco quedamos por debajo de los veinte.</p>
+<div class="fig"><h3>Cuánto suelo hay a cada altura</h3><svg class="chart" id="gHip" role="img" aria-label="Porcentaje de la superficie del partido por franja de altura"></svg><p class="nota">Hectáreas en franjas de cinco metros sobre el nivel del mar. Altura media, 45 metros.</p></div>
+<p>La figura muestra que hay dos relieves y no uno. Más de la mitad del partido está por encima de los 45 metros, en un plano alto que casi no drena, el de la divisoria con el Salado, donde el agua no encuentra para dónde irse y se queda en cubetas. De ahí para abajo la llanura se corta, aparecen las lomas alargadas, los valles, las pendientes. En el plano alto del oeste la inclinación más común es de menos de tres metros por kilómetro. En las laderas del arroyo de Giles, cerca de su desembocadura, llega a ocho, y en algunos lugares a veinte.</p>
+<div class="fig"><h3>Cuánto suelo hay con cada pendiente</h3><svg class="chart" id="gPen" role="img" aria-label="Hectáreas del partido en cada clase de pendiente"></svg><p class="nota">Hectáreas, según los metros de desnivel por kilómetro. Relieve suavizado en ventanas de unos quinientos metros, para que no cuente cada árbol. El mapa está arriba, en el botón Pendiente.</p></div>
+<p>Con eso alcanza. Alcanza para que una lluvia alivie o anegue, para que la casa quede seca o no, para que el que venía de a caballo aparezca de golpe donde un momento antes no había nadie. Ondular es un verbo. Convendría no perderlo.</p>
+</div>
+<div class="blk" data-v="relieve" id="geologia">
+<h2>Geología: lo que hay debajo</h2>
+<p>Debajo de todo esto hay una piedra que nadie vio. El basamento cristalino, la roca más vieja, está hundido a cientos de metros, y sobre él se fueron acostando sedimentos de río, de mar y de viento. Una perforación hecha en el partido bajó 453 metros y los fue atravesando de a uno.</p>
+<div class="fig"><h3>Un pozo en San Andrés de Giles</h3><svg class="chart" id="gGeo" role="img" aria-label="Columna geológica aproximada bajo el partido"></svg><p class="nota">Espesores aproximados, dibujados a escala. Perforación de la ex Gas del Estado citada en el estudio ambiental de una planta del partido; los espesores del Pampeano y del Puelche varían de un lugar a otro.</p></div>
+<p>De abajo hacia arriba, entonces: unas arcillas rojas de clima seco; después unos 120 metros de arcillas verdes, las de la Formación Paraná, que dejó un mar que se metió hasta acá hace millones de años; encima las arenas Puelches, el lecho de un río antiguo y enorme, que hoy guardan el agua que tomamos; y arriba el Pampeano, entre diez y cuarenta y cinco metros de limo pardo que en su mayor parte trajo el viento. Ese limo es el loess. En él hay ceniza de volcanes, vidrio, minerales que todavía se están deshaciendo y soltando nutrientes, y hay también tosca, el carbonato de calcio que el agua disolvió arriba y volvió a dejar más abajo, en muñecas, en venas, en planchas.</p>
+<p>O sea que el suelo de Giles vino de otra parte. Lo trajo el viento desde el sudoeste en tiempos más fríos y más secos que este, y lo sostuvo el pasto. Los valles son posteriores: los arroyos cortaron el Pampeano y después rellenaron en parte lo que habían cortado, con los limos verdosos y negros de la Formación Luján, los mismos donde aparecen los gliptodontes y los megaterios. Y las cubetas del oeste, esos bajos redondos que en el mapa de suelos se cuentan por cientos, son probablemente la huella de aquel viento, lugares donde la sequía dejó el suelo pelado y el aire se lo llevó (Fucks y otros, 2011).</p>
+</div></section>
+
+<section class="cap" id="clima" data-tab="clima"><div class="blk" data-v="vientos">
+<h2>Clima: templado, húmedo y nunca igual</h2>
+<p>Los manuales lo llaman templado húmedo sin estación seca, <i>Cfa</i> en la clasificación de Köppen: verano caluroso, invierno corto, lluvia en los doce meses. No hay ninguna sierra que ataje nada. El aire del trópico y el de la Patagonia entran y salen por la misma llanura abierta, y a lo que resulta de ese ir y venir le decimos tiempo. En enero la media anda por los 24 grados y en julio por los diez, pero eso es la calma de los promedios. En 25 años el termómetro fue de 8 bajo cero, en Junín, a 42 en las dos estaciones que tenemos a los costados.</p>
+<div class="fig"><h3>El año, día por día</h3>
+<div class="ctl"><span class="seg" role="group" aria-label="Estación"><button type="button" data-est="j">Junín, al oeste</button><button type="button" data-est="e">Ezeiza, al este</button></span></div>
+<div class="ctl"><label for="anD">Año <output id="anDT"></output></label><input type="range" id="anD" min="2001" max="2025"><button type="button" data-play="anD">Pasar los años</button></div>
+<div class="ley"><span><i style="background:var(--c1);opacity:.14"></i>entre los récords</span><span><i style="background:var(--c1);opacity:.4"></i>lo normal, de la mínima a la máxima</span><span><i style="background:#D2452A"></i>día más cálido que lo normal</span><span><i style="background:#3B7BD0"></i>más frío</span></div>
+<svg class="chart" id="gDia" role="img" aria-label="Temperatura mínima y máxima de cada día del año elegido, contra lo normal y los récords"></svg>
+<p class="ui res" id="rDia" aria-live="polite"></p>
+<p class="nota">Temperaturas en grados, 2001 a agosto de 2025. Récords y normales de ese mismo período. Cuando el parte diario no trae la máxima se usó la más alta de las lecturas del día, que puede quedar uno o dos grados corta.</p></div>
+<p>La diferencia entre las dos estaciones enseña algo. En invierno las noches de Junín son casi dos grados más frías que las de Ezeiza, más cerca del río y de la ciudad. Hiela 28 días por año en una y 15 en la otra; Giles, entre las dos, debe andar en el medio. Debe, porque una serie larga propia no tenemos. Desde mayo de 2025 hay en el partido una estación de la Red Hidrológica Nacional, pero midió salteado; en lo que alcanzó a anotar fue de medio grado bajo cero a 39.</p>
+<p>La primera helada suele llegar entre mediados de mayo y principios de junio y la última entre fines de agosto y mediados de septiembre, aunque Junín ya anotó una el 14 de abril y otra el 12 de octubre. Y tampoco es pareja: el aire frío pesa, baja de noche por la pendiente y se junta en la cañada, así que en un mismo campo puede helar en el bajo y no en la loma. Eso no lo dice ninguna estación. Lo sabe el que plantó un limonero.</p>
+<div class="fig"><h3>El día adentro del año</h3>
+<div class="ctl"><span class="seg" role="group" aria-label="Qué mostrar"><button type="button" data-hor="0">Temperatura</button><button type="button" data-hor="1">Viento</button><button type="button" data-hor="2">Calma</button></span></div>
+<svg class="chart" id="gHor" role="img" aria-label="Promedio de cada mes a cada hora del día"></svg>
+<p class="ui res" id="rHor"></p>
+<p class="nota">Cada celda es el promedio de un mes a una hora, en Junín y Ezeiza, 2001 a 2025. Las dos líneas son la salida y la puesta del sol en Giles.</p></div>
+<p>El año no es el único ciclo, cada día repite uno en chico. El viento se levanta con el sol, llega a su punto alto a la tarde y se echa cuando oscurece: a la madrugada una de cada seis o siete veces no se mueve nada, a las tres de la tarde casi nunca.</p>
+</div>
+
+<div class="blk" data-v="vientos" id="lluvia">
+<h2>Lo que llueve y lo que el aire se lleva</h2>
+<p>Llueven unos 1.100 milímetros en un año medio, y casi dos tercios caen entre octubre y marzo, en tormentas que descargan mucho en poco rato. Marzo es el mes de los extremos: puede traer 14 milímetros o 452.</p>
+<div class="fig"><h3>Cada mes, en todos los años medidos</h3>
+<div class="ctl"><label for="anL">Año <output id="anLT"></output></label><input type="range" id="anL" min="1976" max="2026"><button type="button" data-play="anL">Pasar los años</button></div>
+<div class="ley"><span><i style="background:var(--c1);opacity:.3"></i>promedio</span><span><i class="r" style="background:var(--c1);opacity:.6;width:8px;height:8px"></i>un año</span><span><i class="r" style="background:var(--carmin)"></i>el año elegido</span><span><i class="l" style="color:var(--c3)"></i>evapotranspiración potencial</span></div>
+<svg class="chart" id="gLlu" role="img" aria-label="Lluvia de cada mes en todos los años medidos, con el año elegido destacado"></svg>
+<p class="ui res" id="rLlu" aria-live="polite"></p>
+<p class="nota">Milímetros. Los puntos claros son del pluviómetro municipal, 1976 a 2000, 2007 a 2012 y 2014. Si el año elegido no tiene ese registro se muestra el del modelo de la NASA. Evapotranspiración media, por el método de Thornthwaite.</p></div>
+<p>Pero la lluvia sola dice poco. Hay que ponerla al lado de lo que el sol, el viento y las plantas devuelven al aire, unos 820 milímetros. En enero y en diciembre se va más de lo que cae y el suelo vive de lo que guardó. De febrero a noviembre sobra. Lo que sobra, unos 250 milímetros, es lo que alimenta la napa, los arroyos y también el agua parada: cerca de trescientos millones de metros cúbicos por año sobre todo el partido. Un número grande que casi nadie ve, porque se va despacio y por abajo.</p>
+<div class="fig"><h3>Lo más y lo menos de cada mes</h3><div class="tw" id="tExt"></div><p class="nota">Temperaturas en grados, 2001 a 2025, de la estación elegida arriba. Lluvia en milímetros, pluviómetro municipal. Entre paréntesis, el año.</p></div>
+</div>
+
+<div class="blk" data-v="vientos" id="anios">
+<h2>Años de agua, años de seca</h2>
+<div class="fig"><h3>La lluvia acumulada, mes a mes, desde 1976</h3>
+<div class="ctl"><span class="seg" role="group" aria-label="Período acumulado"><button type="button" data-ven="12">Últimos 12 meses</button><button type="button" data-ven="36">3 años</button><button type="button" data-ven="120">10 años</button></span></div>
+<div class="ley"><span><i style="background:var(--c1)"></i>más que el promedio</span><span><i style="background:var(--c3)"></i>menos</span><span><i style="background:#D2452A"></i>abajo, El Niño</span><span><i style="background:#3B7BD0"></i>La Niña</span></div>
+<svg class="chart" id="gCic" role="img" aria-label="Lluvia acumulada comparada con el promedio, y abajo los episodios de El Niño y La Niña"></svg>
+<p class="ui res" id="rCic" aria-live="polite"></p>
+<p class="nota">Cada punto suma la lluvia de los meses anteriores y la compara con el promedio, en milímetros por año. Pluviómetro municipal y, donde falta, modelo de la NASA, hasta noviembre de 2026. Abajo, desvío de la temperatura del Pacífico ecuatorial central (región Niño 3.4), en grados.</p><details><summary>Ver los números de cada año</summary><div class="tw" id="tAnu"></div></details></div>
+<p>El promedio, acá, es una cuenta que casi ningún año cumple. El pluviómetro del corralón municipal juntó 1.688 milímetros en 2014 y 594 en 2008. En marzo de 1988 cayeron 452, y dos meses después, en mayo, ninguno. El mismo campo, el mismo dueño, la misma cañada, y casi tres veces más agua. Quizás por eso la gente de campo no habla del clima sino de los años: el de la seca, el del agua.</p>
+<p>Los ciclos no tienen un período fijo, pero algo los empuja de lejos. Cuando el Pacífico se calienta, en los años de El Niño, entre octubre y diciembre llovieron en promedio unos 400 milímetros; en los de La Niña, unos 250. Lo peor de la última seca fue el año que terminó en abril de 2023, después de tres primaveras seguidas de La Niña: 401 milímetros en doce meses, según el modelo. Y si se junta de a diez años, el decenio que terminó en julio de 2026 es el más seco de la serie, 958 por año. No es una ley, es una inclinación. En 2026 hay un Niño de los más fuertes del registro, y octubre y noviembre, en el modelo, vinieron secos.</p>
+<p>Tampoco es algo de ahora. En 1773 y en 1788 se rezaron misas en Luján para que lloviera; desde fines del siglo XIX hasta fines del XX, en cambio, la región se fue haciendo más húmeda, y buena parte de lo que se sembró se sembró confiando en eso (Deschamps, Otero y Tonni, 2014).</p>
+</div>
+
+<div class="blk" data-v="vientos" id="vientos">
+<h2>De dónde sopla, según el mes</h2>
+<p>Al clima se lo conoce por el viento. El botánico Lorenzo Parodi los contó uno por uno en 1930 y García (1986) lo copió para Giles, porque no le hacía falta corregirlo. El norte es el más frecuente y el más cálido, en verano dura días, y en noviembre arrebata el trigo. El del este viene del río y es el de las lluvias: «viento del este agua como peste», decía el refrán. El pampero, del sudoeste, seco, fuerte, limpia el cielo en unas horas y en invierno anuncia la helada. El sur, frío y húmedo, es el de los temporales que se quedan una semana.</p>
+<div class="fig"><h3>Las cuatro estaciones del viento</h3><div class="rosas" id="gRos"></div><p class="ley" id="lRos"></p><p class="nota">Cada pétalo apunta hacia donde nace el viento y mide cuántas veces sopla de ahí. El color dice si ese viento es más cálido o más frío que la media de la estación. Tocar una para verla en el mapa. Promedio de Junín y Ezeiza, cada tres horas, 2001 a 2025.</p></div>
+<p>¿Le damos la razón a Parodi? A medias. En Junín el norte sigue siendo el primero todo el año, una de cada cinco veces. En Ezeiza, con el río al lado, gana el este. Giles queda entre los dos, y se nota según la época: en primavera manda el este, que trae la humedad, en verano se lo disputa con el norte, y en invierno el norte queda primero y se asoman el oeste y el sudoeste, que en los meses de calor cuentan poco. En lo del calor no se equivocó nunca. En cualquier mes el norte viene más tibio que el promedio y el sur más frío.</p>
+<p>De septiembre a noviembre son los meses de más viento, justo cuando el lote está recién sembrado o todavía pelado. Detrás de todo esto hay un mecanismo. Un centro de alta presión casi quieto sobre el Atlántico empuja aire húmedo desde el norte y el este durante todo el año, más en verano. Cada tanto lo corta un frente frío que sube desde el sur, y en ese choque llueve. En invierno los frentes pasan seguido y mueven poca agua. En verano el aire está cargado y alcanza una tarde.</p>
+</div></section>
+
+<section class="cap" id="agua" data-tab="agua"><div class="blk" data-v="cuencas">
+<h2>Hidrografía: ¿adónde va la gota?</h2>
+<p>Ahora, dejemos caer una gota. Si cae en Heavy busca el Areco, si cae en Tuyutí busca el Luján, si cae en Cucullú baja por El Sauce hasta el arroyo de la Cruz. El límite del partido no la detiene ni la nombra. Según el relieve, el 38 % del suelo de Giles escurre al Areco, el 34 % al Luján y el 28 % al de la Cruz, y las tres aguas terminan encontrándose recién allá abajo, entre el Paraná de las Palmas y el Plata.</p>
+<div class="fig">
+<div class="ctl"><label for="lugarA">Soltar una gota en <select id="lugarA" class="lugares"></select></label></div>
+<div id="gotaTxt" class="ui" aria-live="polite" style="font-size:1rem;line-height:1.45"></div>
+</div>
+<p style="margin-top:1.4em">La cabecera está montada sobre una de esas divisorias. Dos vecinos que baldean la vereda a pocas cuadras pueden estar mandando el agua a ríos distintos. Fue así desde el primer mojón: el 8 de octubre de 1793, donde el camino a Mendoza cruzaba la cañada, se midieron seiscientas varas de frente siguiendo el agua y cinco mil de fondo hacia el sudeste para levantar una capilla (García, 1986). Esa lonja arranca en la cañada, que va al Areco, y a menos de un kilómetro y medio ya está del otro lado. No creo que nadie lo haya buscado. Pero el pueblo nació así, con el frente en una cuenca y el fondo en otra.</p>
+</div>
+<div class="blk" data-v="red" id="red">
+<h2>Los arroyos, uno por uno</h2>
+<p>El Instituto Geográfico Nacional dibuja dentro del partido unos doscientos kilómetros de cursos de agua, y anota de cada tramo si es permanente o no. Permanentes son apenas 84. El resto, 118, son arroyos a veces. La capa del municipio agrega otro tanto de afluentes menores, los que arrancan en cualquier bajo y no tienen nombre. Son pocos para tanto campo: contando solo los del IGN, menos de doscientos metros por kilómetro cuadrado. En una tierra tan tendida la lluvia se infiltra o se queda antes que correr.</p>
+<div class="fig"><h3>Lo que junta cada arroyo dentro del partido</h3><div class="ley"><span><i style="background:var(--c1)"></i>al Areco</span><span><i style="background:var(--c2)"></i>al de la Cruz</span><span><i style="background:var(--c3)"></i>al Luján</span></div><svg class="chart" id="gSub" role="img" aria-label="Superficie drenada por cada arroyo dentro del partido"></svg><p class="nota">Kilómetros cuadrados del partido que drena cada curso hasta encontrar otro con nombre, según el modelo de relieve.</p></div>
+<p>Al <b>Areco</b> van el arroyo de Giles, el de la Noria, el Suero y el Vagues. El de Giles nace y termina adentro del partido, unos treinta kilómetros, desde el sudoeste de la ciudad hasta el Areco; baja unos treinta metros, uno por kilómetro, y para esta llanura eso es mucho. El Suero, que ya trae el agua del de la Noria, le entra por la izquierda, y en ese encuentro el valle se abre hasta más de un kilómetro. Es nuestro valle más hecho, con barranca y todo.</p>
+<p>Al <b>arroyo de la Cruz</b> van El Sauce, que junta el agua de Cucullú y Villa Espil, y el Lennon, que baja desde Solís. El de la Cruz nace en un bañado entre Giles y Luján, drena 1.174 kilómetros cuadrados y después de setenta kilómetros cae al Paraná de las Palmas (Valle, González y Pereyra, 2025). Pasa por Villa Ruiz, y ahí fue el agua la que puso el límite: los desbordes no dejaron que la planta trazada se completara.</p>
+<p>Al <b>Luján</b> van el Moyano, el Leguizamón, el Grande, el Chico y el del Oro, casi paralelos, de norte a sur. El Moyano recoge el oeste, el campo de Tuyutí. Son arroyos de cabecera, mansos la mayor parte del año, que se secan arriba cuando la seca aprieta. El río al que llegan baja menos de medio metro por kilómetro en ese tramo, y mucho menos después, y por eso una lluvia grande acá tarda días en ser una inundación allá.</p>
+<figure><img src="img/arroyo-1964.jpg" width="900" height="515" alt="El arroyo de Giles con barrancas de pasto y caballos pastando en la orilla" loading="lazy"><figcaption>El arroyo de Giles, 1964. Digesto Gilense, archivo municipal.</figcaption></figure>
+<p>El régimen de todos es el de la lluvia. No hay nieve ni manantial grande que los sostenga, apenas la napa, que entre tormenta y tormenta les va pasando un hilo de agua. Crecen rápido, bajan despacio. Y somos tierra de cabeceras: poco de lo que corre por acá viene de otro, casi todo lo que hacemos con el agua le llega a otro.</p>
+</div>
+<div class="blk" data-v="bajos" id="cubetas">
+<h2>El agua que no se va</h2>
+<p>En el oeste el agua no corre, se queda. La carta de suelos dibuja más de quinientas cubetas en el partido, bajos redondeados que en su mayoría tienen dos o tres hectáreas y que casi nadie llama laguna. Algunas se ordenan en hileras de sudoeste a noreste, una detrás de otra, como cuentas de un collar largo, y en los años húmedos se juntan y son una cañada. En los secos se siembran por encima.</p>
+<p>Agua permanente, en cambio, hay poquísima. Los satélites que miran la región desde 1984 encuentran agua alguna vez en poco más de uno de cada mil pedazos de campo, y casi todo son cavas y tajamares. Es una paradoja de acá: un país de bajos sin lagunas. El humedal existe, pero existe a veces, y por eso es fácil hacer de cuenta que no está.</p>
+<p>A los bajos cerrados se suman los valles de los arroyos, más de 9.000 hectáreas de suelos que la carta reconoce por el agua que tuvieron encima. Entre una cosa y la otra, casi una de cada diez hectáreas del partido es del agua, aunque esté a nombre de alguien.</p>
+</div>
+<div class="blk" data-v="cuencas" id="subterranea">
+<h2>El agua de abajo</h2>
+<p>La otra hidrografía no se ve. En el limo del Pampeano está la napa, la primera agua, a pocos metros: entre cinco y doce en el vecino Areco, casi a flor de tierra en los bajos cuando el año viene húmedo. Se mueve con una lentitud que cuesta pensar, unos tres centímetros por día según el estudio ambiental de una planta del partido. El agua que llovió cuando nacimos quizás no haya salido todavía del campo donde cayó.</p>
+<p>Más abajo, separado por un manto de arcilla que frena pero no cierra, está el Puelche, entre tres y treinta y cinco metros de arena que dan agua buena y en cantidad. Es el que toman las redes, las industrias, el riego. Y se recarga desde arriba, con la misma lluvia, a través de la misma napa, sobre todo en las lomas. O sea que no son dos aguas. Lo que se le hace a la primera le llega a la segunda, más tarde.</p>
+<p>Por eso importa que una cuarta parte de los hogares saque el agua de una perforación propia y que casi tres de cada diez desagüen solo en pozo ciego. En buena parte del partido la misma napa es fuente y es sumidero. ¿En qué momento el agua dejó de ser el lugar adonde ir y pasó a ser un problema que hay que sacarse de encima?</p>
+</div></section>
+
+<section class="cap" id="suelos" data-tab="suelos"><div class="blk" data-v="suelos">
+<h2>Suelos: el viento lo trajo, el pasto lo hizo</h2>
+<p>Un suelo no es tierra suelta. Es un cuerpo con capas, y cada capa cuenta lo que le pasó. Arriba, el horizonte A, oscuro y mullido, lo que dejaron miles de años de raíces de pasto muriéndose en el lugar. Más abajo el B, donde la lluvia fue llevando la arcilla, que retiene el agua y a veces también le cierra el paso. Después el loess casi intacto, con la tosca. A los suelos que tienen ese primer horizonte negro los edafólogos los llaman molisoles, y a los de acá, por su arcilla, argiudoles.</p>
+<p>El INTA los recorrió con pala, los fue separando en series y les puso nombres de lugares: Solís, Azcuénaga, Gouin, Mercedes. Una serie es eso, un perfil que se repite. La carta que acompaña este capítulo está hecha a escala 1:50.000, y si se la toca dice qué hay en cada punto.</p>
+<div class="fig"><h3>Las series de suelos del partido</h3><svg class="chart" id="gSue" role="img" aria-label="Superficie de cada serie de suelos en el partido"></svg><p class="nota">Hectáreas de la carta de suelos del INTA, 1:50.000, en su versión digital. Cada serie incluye sus fases y las asociaciones que encabeza.</p><details><summary>Ver el detalle de cada una</summary><div class="tw" id="tSue"></div></details></div>
+<p><b>En las lomas del sur</b> está la serie Mercedes, y al noroeste la Capitán Sarmiento. Son los suelos más parejos, profundos, los que en la escala de productividad del INTA llegan a 90 y a 85 sobre cien. <b>En el centro y todo el este</b> manda la serie Solís, la más extendida, casi un tercio del partido, y hacia las laderas se le junta la Portela, parecida. Es un suelo bueno pero más pesado, con mucha arcilla en el B, que cuando está mojado se empasta y cuando se seca se raja; por eso el INTA lo pone un escalón más abajo, en 65, y anota la letra que corresponde al exceso de agua. Donde la pendiente hacia el arroyo lo fue lavando baja a 43.</p>
+<p><b>Sobre el valle del arroyo de Giles y del Areco</b> aparece la serie Río Tala, en las laderas más inclinadas del partido, y ahí la limitación ya no es el agua que se queda sino la que se lleva el suelo. <b>En el oeste</b> está la serie Gouin, casi una cuarta parte de la superficie, en lomas tan planas que no terminan de drenar, mezclada con la Suipacha, donde la tosca frena la raíz y el agua. Y <b>en los bajos</b>, los valles y las cubetas, suelos hidromórficos, grises, a veces con sodio, donde el arado nunca anduvo cómodo.</p>
+</div>
+<div class="blk" data-v="capacidad" id="capacidad">
+<h2>Para qué da cada suelo</h2>
+<p>Además de decir qué suelo es, la carta dice qué se le puede pedir. La escala va del I al VIII. El I aguanta casi todo. El II tiene algún límite, el III y el IV límites cada vez más serios para el arado, el V es un suelo que se queda con el agua, y del VI en adelante lo que corresponde es el pasto. Las letras que la acompañan dicen cuál es el problema: e si es la erosión, w si es el agua, s si es el suelo mismo.</p>
+<div class="fig"><h3>Capacidad de uso de los suelos</h3><svg class="chart" id="gCap" role="img" aria-label="Hectáreas del partido en cada clase de capacidad de uso"></svg><p class="nota">Hectáreas, según la carta provincial del INTA a 1:50.000. La clase VIII, acá, son la ciudad, los pueblos y las lagunas.</p></div>
+<p>Casi la mitad del partido es de clase III. O sea, tierra buena con un pero. Y el pero casi nunca es el mismo: en las lomas del centro y del oeste es el agua que no termina de irse, en las laderas es la erosión. La Pampa que nos contaron, la que da todo sin pedir nada, es acá una quinta parte del suelo, la que suman las clases I y II.</p>
+</div>
+<div class="blk" data-v="suelos" id="suelo-uso">
+<h2>Lo que la carta no sabe</h2>
+<p>La carta sirve para entender por qué el oeste tiene más pasto que el este. Donde el suelo es Capitán Sarmiento, el satélite ve cultivo en más de nueve de cada diez hectáreas; donde es Gouin, en dos de cada tres; en los complejos de los valles y los bajos, en poco más de la mitad. No es que el campo del oeste sea atrasado, como alguna vez se dijo. Está escuchando otra cosa.</p>
+<p>Pero la carta describe el suelo que hubo cuando se la hizo. No sabe si sigue ahí. Entre Cucullú y Villa Espil, sobre tierras de las series Solís y Mercedes, los hornos de ladrillo y la venta de tierra negra se fueron llevando la capa de arriba, y lo que quedó son cavas, arcilla al aire, agua que no se infiltra. Decapitar, se dice en el oficio, y la palabra no exagera. Después, sobre ese suelo sin cabeza se instalan los galpones de pollos: una actividad lo deja y la otra lo aprovecha.</p>
+<p>Y está lo que se va sin que nadie lo venda. Un horizonte A se forma en miles de años y se pierde en una generación. ¿Cuánto de nuestro suelo está todavía donde el mapa dice que está?</p>
+</div></section>
+
+<section class="cap" id="vida" data-tab="vida"><div class="blk" data-v="verde">
+<h2>Vegetación y fauna: lo que crecía solo</h2>
+<p>Lo que crecía solo, con esa lluvia y ese suelo, era pasto. Los botánicos lo llaman flechillar, por la flechilla, que se clava en la media y en la lana, y era una comunidad de cientos de especies que cambiaba con el alto del terreno. En las lomas las flechillas y las cebadillas, matas de medio metro que verdeaban todo el año porque unas crecen en invierno y otras en verano. En la media loma, carquejas y chilcas. En los bajos salados, el pelo de chancho. En la cañada, el junco, la totora, la cortadera, el duraznillo blanco.</p>
+<p>El árbol estaba lejos, en las barrancas, donde el suelo drena: tala, sombra de toro, coronillo, espinillo. En la llanura, no. El monte que hoy reconocemos de lejos, ese que avisa que hay una casa, lo plantó alguien, y el que ahora crece solo a la orilla del arroyo es en buena parte acacia negra, que vino de América del Norte para cerco y se quedó.</p>
+<p>Con el pasto se fueron también los que vivían de él. El venado y el ñandú primero, después la martineta y la vizcacha. Quedan el zorro, el cuis, la liebre, que es europea, la comadreja; el chajá, el tero, las garzas, los patos cuando hay agua; y en los arroyos de esta parte de la llanura se registraron 43 especies de peces, la tararira, el bagre, la mojarra, el dientudo (Liotta, 2000).</p>
+<p>De aquel pastizal quedan retazos, y no donde uno los buscaría: contra un alambrado, en la banquina, a lo largo de una vía sin tren. En esos relictos se cuentan unas cuarenta especies nativas en veinticinco metros cuadrados (Burkart y otros, 2011). El mapa marca en verde lo que el satélite toma por pasto, casi un quinto del partido, pero ahí entran la pastura sembrada, el potrero viejo y el campo que nunca se aró, y desde arriba no se distinguen. En el censo agropecuario el pastizal declarado bajó de 33.630 hectáreas en 2002 a 11.412 en 2018. Lo que llamábamos yuyo era eso.</p>
+</div></section>
+
+<section class="cap" id="huellas" data-tab="huellas"><div class="blk" data-v="huellas">
+<h2>Poblamiento: por donde se pasaba</h2>
+<p>Antes del alambre el camino se elegía andando. Los agrimensores que vinieron a medir, entre 1826 y 1923, dejaron dibujado en los planos algo que no les habían pedido del todo, las casas, los puestos, las pulperías, las huellas, y al costado de cada huella un nombre: camino de las Tropas, camino de las Postas, camino de las Guardias, de Giles a la Capilla, camino antiguo a Provincias y, al lado, camino nuevo a Provincias. Se llamaban por quién los pasaba o por adónde iban. Hoy llevan un número.</p>
+<div class="fig"><div class="ctl"><label for="anio">Lo dibujado hasta <b id="anioT">1923</b><input type="range" id="anio" min="1826" max="1923" value="1923"></label></div><div id="anioTxt" class="ui" aria-live="polite" style="font-size:1rem;line-height:1.45"></div></div>
+<p style="margin-top:1.4em">Se repite que las primeras poblaciones se arrimaban al agua. Puestas sobre el relieve, las 436 casas y los 169 puestos de esos planos cuentan algo un poco distinto. Las casas sí, quedan a un kilómetro de los arroyos mayores cuando el azar las hubiera dejado a mil trescientos metros. Los puestos no, están donde caen, porque acá siete de cada diez lugares tienen una cañada a menos de mil metros. Y unas y otros comparten otra cosa, están más altos que el suelo que los rodea, a tres metros o más sobre el bajo. Buscaban el agua y se ponían a salvo de ella.</p>
+<figure><img src="img/plano-1890.jpg" width="1900" height="1063" alt="Plano del partido hacia 1890, con estancias, postas, pulperías y puestos" loading="lazy"><figcaption>Plano del partido hacia 1890. Dirección de Geodesia de la Provincia de Buenos Aires; fotografía J. P. Addesso.</figcaption></figure>
+<p>Y para decir de quién era una tierra tampoco había otra cosa que el agua. En una llanura sin cerros ni piedras, las mercedes se daban desde un río o una cañada hacia adentro, tantas varas de frente, tantas leguas de fondo, y adentro nadie sabía bien dónde terminaban. En el pleito por estos campos hubo quien sostuvo que la cañada Honda y la de Giles eran la misma con el nombre cambiado, y son dos, una de cada lado del Areco. Lo que después sería el pueblo estaba en tierras de Suero, contra las de Díaz de Vibar, y el límite entre los dos se arregló siguiendo otro arroyo, el del Sauce (García, 1986). Así entonces, antes que centro de algo, esto fue el fondo de varios.</p>
+<p>Las suertes se tiraron desde el arroyo hacia el fondo, torcidas a medio rumbo, y esa inclinación quedó. Está en el borde serruchado del partido, en los alambrados, en los caminos que doblan en ángulo recto donde nadie necesitaba doblar. El primer campo alambrado del que tenemos noticia es de 1877. Desde entonces no se va por donde el suelo deja, se va por donde el título permite.</p>
+</div></section>
+
+
+<section class="cap" id="gente" data-tab="gente"><div class="blk" data-v="gente">
+<h2>Población: vivir juntos en el uno por ciento</h2>
+<p>Somos 26.510, según el censo de 2022, y el 86 % vive en el uno por ciento del suelo. Dicho en otras palabras, casi todo el partido es un lugar donde casi nadie duerme. No siempre fue así. La densidad del partido es de 23 habitantes por kilómetro cuadrado, pero ese número no describe a nadie: en el campo abierto hay tres, y en la ciudad miles. Recién hacia 1958 la cabecera pasó en habitantes a todo el resto junto.</p>
+<div class="fig"><h3>Habitantes del partido en cada censo</h3><svg class="chart" id="gPob" viewBox="0 0 620 260" role="img" aria-label="Población del partido de 1869 a 2022"></svg><details><summary>Ver los números</summary><div class="tw" id="tPob"></div></details></div>
+<figure><img src="img/dron-2022.jpg" width="900" height="506" alt="La ciudad de San Andrés de Giles vista desde el aire, con el campo detrás" loading="lazy"><figcaption>La ciudad desde un dron, 2022. Digesto Gilense, archivo municipal.</figcaption></figure>
+<p>Pero algo se movió. Los pueblos, que en 2010 reunían a uno de cada diez habitantes, ahora reúnen a uno de cada siete, y por primera vez en setenta años crecieron más que la cabecera. En el campo, en cambio, más de una de cada tres viviendas no tiene a nadie adentro, y de las que sí tienen, más de la mitad son cedidas, casi siempre por trabajo. Se vive ahí mientras dura el puesto.</p>
+<div class="fig"><h3>Dónde vive la gente, 2022</h3><svg class="chart" id="gLug" viewBox="0 0 620 290" role="img" aria-label="Habitantes por lugar, 2022"></svg><p class="ui" style="font-size:.88rem;color:var(--ink-2);margin:8px 0 0">Personas en viviendas particulares, según el procesamiento por radio censal del Plan (suman 26.399).</p></div>
+<p>El que llega a un pueblo desde la ciudad, ¿llega al campo? ¿Y el que nació en el campo y trabaja en un galpón, dónde vive?</p>
+</div></section>
+
+
+<section class="cap" id="rieles" data-tab="rieles"><div class="blk" data-v="rieles">
+<h2>Circulación: el tren repartió los nombres</h2>
+<p>Azcuénaga en 1880, Franklin en 1884, Cucullú y Villa Ruiz el mismo día de mayo de 1889, Heavy en 1892, Solís en 1894. En treinta años cinco líneas cruzaron el partido y donde pararon hubo pueblo. No fue el agua esta vez, ni la loma, ni el cruce de huellas (aunque en Azcuénaga algo de eso hubo, con el camino a Zárate). Fue la distancia que aguantaba una locomotora, y sobre todo un dibujo que miraba hacia el puerto. Cada pueblo quedó más cerca de Buenos Aires que del pueblo de al lado.</p>
+<p>Pero la estación y el pueblo no siempre llegaron juntos. En Cucullú el tren paró en 1889 y el pueblo se dio por fundado recién en octubre de 1898. En Espora y en Tuyutí fue al revés, los pueblos se fundaron en 1903 y en 1907 y la estación se habilitó para los dos el mismo día, el 8 de febrero de 1911. Durante unos años hubo ahí calles esperando un tren. Quizás por eso cada lugar tiene dos fechas y cada uno recuerda la que le importa.</p>
+<figure><img src="img/estacion-tuyuti.jpg" width="880" height="660" alt="La estación Tuyutí, con un caballo a la sombra junto al andén y la vía tapada de pasto" loading="lazy"><figcaption>Estación Tuyutí, 2007. Foto de <a href="https://commons.wikimedia.org/wiki/File:Tuyuti_cgba.jpg">Gustavo Durante</a>, CC BY-SA 4.0.</figcaption></figure>
+<p>Hoy el único servicio cotidiano de pasajeros es el que para en Franklin. Lo demás pasa por la ruta. Cuatro cruzan el partido: la 7, que viene de Buenos Aires y sigue a Mendoza por donde iba el camino viejo; la 8, que corta el norte por Solís; la 41, que las une y cose Mercedes con Areco; y la 193, corta, hacia Zárate. La 41 se está volviendo autovía en los 25,7 kilómetros que van a San Antonio de Areco. Debajo de las rutas hay otra red, la de los caminos provinciales secundarios, nueve, casi todos de tierra, y debajo de esa los 625 kilómetros de caminos vecinales, los que se cortan cuando llueve, los que deciden si el chico llega a la escuela. ¿Qué sería hoy una vía sin tren, si dejáramos de pensarla como algo que falta?</p>
+</div></section>
+
+
+<section class="cap" id="rural" data-tab="rural"><div class="blk" data-v="uso">
+<h2>El uso del suelo rural</h2>
+<p>Visto desde arriba, el partido es un campo cultivado con algunas interrupciones. Tres de cada cuatro hectáreas aparecen como tierra de labranza, casi dos de cada diez como pasto, algo más del tres por ciento como árboles, y todo lo construido, la ciudad, los pueblos, los galpones, los techos sueltos, no llega al uno.</p>
+<div class="fig"><h3>Cobertura del suelo, 2021</h3><svg class="chart" id="gCob" role="img" aria-label="Porcentaje de cada cobertura del suelo en el partido"></svg><p class="nota">ESA WorldCover, imágenes de 10 metros. Hectáreas.</p></div>
+<p>El dibujo no es casual y se entiende mejor yendo y viniendo entre este mapa y el de suelos. La <b>agricultura</b> ocupa las lomas del norte, del centro y del sur. La <b>ganadería de cría</b> quedó donde el agua o la tosca no dejan sembrar tranquilo, en el oeste y en los valles. Los <b>usos intensivos</b>, granjas, criaderos, corrales, hornos, se pegan a las rutas y a los suelos que ya perdieron algo. Y el <b>monte</b> marca las casas, las estancias, los haras.</p>
+<div class="fig"><h3>Lo sembrado entre el invierno de 2020 y el verano de 2021</h3><svg class="chart" id="gVer" role="img" aria-label="Hectáreas de cada cultivo en la campaña 2020/21"></svg><p class="nota">Hectáreas, Mapa Nacional de Cultivos del INTA, imágenes de 30 metros. «Sin cultivo extensivo» incluye pasturas, pastizales, montes, bajos y construcciones. La soja que va detrás de otro cultivo se dedujo cruzando el mapa del invierno con el del verano.</p></div>
+<p style="margin-top:1.4em">En 1892 se sembraban acá trigo, maíz, lino, alfalfa, cebada. En aquel verano, vista desde el satélite, más de la mitad de la superficie rural era una sola cosa, y dos de cada tres de esas hectáreas venían de un invierno sin sembrar. Hasta los años sesenta el campo giraba, unos años de cosecha y otros de pastura, y la vaca le devolvía al suelo algo de lo que el trigo le sacaba. Esa rotación se cortó. El Plan calcula que la biomasa que sale cada año del partido se multiplicó por seis entre 1960 y 2010, y que en invierno, cuando el lote debería estar tapado, la cobertura cayó a menos de la mitad. Un suelo desnudo en agosto es un suelo que espera la lluvia sin nada encima.</p>
+</div>
+<div class="blk" data-v="parcelas" id="estructura">
+<h2>De quién, de cuánto y con quién</h2>
+<p>No venía siendo un partido de campos grandes. En 1960 la explotación promedio de Giles andaba en 88 hectáreas, cuando en Suipacha eran 244 y en Carmen de Areco 270, y eso se contaba como un problema, el del minifundio (García, 1986). Las que alcanzó a censar el 2018 promedian unas 350. El problema, dicho de ese modo, se resolvió. Habría que preguntarse para quién.</p>
+<div class="fig tw"><table><thead><tr><th>Censo agropecuario</th><th class="n">2002</th><th class="n">2018</th></tr></thead><tbody><tr><td>Explotaciones</td><td class="n">250</td><td class="n">136</td></tr><tr><td>Hectáreas censadas</td><td class="n">89.309</td><td class="n">47.901</td></tr><tr><td>Hectáreas de pastizal</td><td class="n">33.630</td><td class="n">11.412</td></tr></tbody></table><p class="nota">INDEC. El de 2018 alcanzó bastante menos superficie, así que una parte de la caída es del censo y no del campo.</p></div>
+<div class="fig"><h3>Las parcelas rurales, por tamaño</h3><svg class="chart" id="gPar" role="img" aria-label="Hectáreas rurales según el tamaño de la parcela"></svg><p class="nota">Hectáreas que ocupa cada tamaño. Parcelario rural del municipio, 2020: 2.952 parcelas, 88.737 hectáreas.</p></div>
+<p>La parcela no es la explotación, uno puede sembrar veinte que son de otros, pero dice cómo quedó cortada la tierra. Casi dos de cada tres parcelas tienen menos de 25 hectáreas y entre todas ocupan poco más de una quinta parte del campo. Las de más de cien son 170, y tienen más de un tercio.</p>
+<p>Con las explotaciones se fue la gente que hacía falta para hacerlas. De unos sesenta tambos quedaron once en menos de quince años (Hendel, 2018), y un tambo son dos o tres familias levantadas a las cuatro de la mañana, un camino con tránsito, una escuela con chicos.</p>
+<p>Mientras una parte del campo se vació, otra se apretó. Hay más de ochenta y dos mil cerdos registrados, tres por cada habitante, 194 granjas de pollos y 25 corrales de engorde. El relevamiento municipal de 2021 marcó 302 galpones, 20 hornos y 6 corrales, los puntos del mapa. No ocupan mucho lugar. Lo ocupan en el aire, en la napa, en el camino que rompen los camiones. Es otra ruralidad, sin campo. Y casi todo lo que producen unos y otros sale del partido como entró el fertilizante, en camión, para que el valor se agregue en otra parte.</p>
+</div></section>
+
+<section class="cap" id="riesgos" data-tab="riesgos"><div class="blk" data-v="bajos">
+<h2>Problemas ambientales: cuando el agua no tiene lugar</h2>
+<p>A lo que se anuncia desde hace siglos en la forma del terreno le decimos después desastre. Tres de cada diez hectáreas del partido están a poco más de un metro por encima de la cañada que les toca. No se inundan todas ni todos los años, pero son las que preguntan primero cuando llueve de más, y conviene mirarlas antes de poner una casa, un galpón o un terraplén.</p>
+<p>El <b>anegamiento</b> es el problema del oeste, agua que sube desde la napa y desde la lluvia y que no encuentra salida. La <b>inundación</b> es la de los valles, el agua que baja junta. A las dos las empeora lo mismo: suelo compactado que ya no chupa, cubetas unidas por zanjas para sacarse el agua de encima y mandársela al de abajo, caminos y rutas que hacen de dique. García contaba que al oeste del pueblo había una cañada, la de los Negros, que iba a dar al nacimiento del arroyo, y que la traza de la ruta 7 la cortó; desde entonces el campo del lado norte se inunda cada tanto. Y el arroyo que le dio lugar al pueblo corre hoy, en el tramo que lo bordea, en línea recta, para que el agua pase rápido.</p>
+<p>La <b>erosión</b> es el problema de las laderas, del Río Tala y de la Solís lavada. En la cuenca del arroyo del Tala, que no es la nuestra pero es el mismo loess, las cárcavas no dejaron de avanzar entre 1968 y 2019 (Worcel, Vangeli y Chagas, 2024). Para Giles no encontramos una medición así. La <b>decapitación</b> ya la nombramos. Y queda la <b>contaminación</b>, la más difícil de cartografiar: la de los pozos ciegos sobre la napa, la de las granjas y los corrales, la de lo que se aplica en el lote y baja con la lluvia. En 2014 una ordenanza fijó doscientos metros sin pulverización aérea alrededor de las escuelas rurales. Ese círculo, tan chico en el mapa, es una de las pocas veces en que la escala de la clase de una maestra le puso un borde a la escala del mercado.</p>
+<p>Ninguno de los cinco es solamente natural ni solamente nuestro. Se podría decir que son lo que pasa cuando se usa un suelo sin preguntarle dónde está.</p>
+</div></section>
+
+<section class="cap" id="cruce" data-tab="mapa"><div class="blk" data-v="cruce">
+<h2>Cruzar: donde un tema se encuentra con otro</h2>
+<p>Las otras pestañas van de a un tema por vez, porque de algún modo hay que empezar. Pero en el campo nadie camina por un mapa de suelos y después por uno de cultivos. Están los dos ahí, en el mismo lugar, haciéndose cosas. Así entonces conviene ponerlos uno sobre otro y preguntar cuánto de esto cae en aquello.</p>
+<div class="fig"><h3>Elegir dos temas</h3>
+<div class="ap ui"><button type="button" data-cru="serie,cob">Suelos y cobertura</button><button type="button" data-cru="cap,rot">Capacidad y cultivos</button><button type="button" data-cru="aneg,cob">Bajos y cobertura</button><button type="button" data-cru="pend,lim">Pendiente y limitación</button><button type="button" data-cru="pago,cap">Pagos y capacidad</button><button type="button" data-cru="parc,rot">Parcelas y cultivos</button></div>
+<div class="cru2"><label>En las filas<select id="cruA"></select></label><button type="button" id="cruG" aria-label="Intercambiar filas y columnas">⇄</button><label>En las columnas<select id="cruB"></select></label></div>
+<div class="ap ui" style="margin-top:12px"><button type="button" data-por="0" aria-pressed="true">Hectáreas</button><button type="button" data-por="1" aria-pressed="false">% de cada fila</button></div>
+<div class="tw" id="tCru"></div>
+<p class="nota">Tocar una celda para ver en el mapa dónde pasa eso. El fondo de cada celda es más fuerte cuanto mayor es su parte en la fila. Se mide sobre celdas de 31,5 metros, ajustadas a las 113.500 hectáreas; las cifras muy chicas pueden ser solo el borde entre dos manchas.</p></div>
+<p>Un ejemplo. En los suelos de clase I y II el satélite ve cultivo en nueve de cada diez hectáreas, en los de clase III en ocho, en los de IV en seis, en los de VI en algo menos de la mitad. El pasto hace el camino contrario. La agricultura le hizo caso al suelo, pero hasta ahí nomás: en los de clase V, los que se quedan con el agua, vuelve a haber ocho de cada diez hectáreas sembradas. ¿A quién le hacemos caso cuando sembramos eso?</p>
+</div></section>
+
+<section class="cap" id="horizonte" data-tab="horizonte"><div class="blk" data-v="horizonte">
+<h2>Paisaje: pararse a mirar</h2>
+<p>Un par de ojos a un metro sesenta del piso, sobre una tierra perfectamente lisa, alcanzaría a ver hasta unos cinco kilómetros. A caballo, seis. Esa es la cuenta. Pero la tierra de acá no es lisa, y cuando la cuenta se prueba sobre el relieve, en mil quinientos lugares tomados al azar, lo último que se llega a ver queda a poco más de tres kilómetros para el que está de pie y a cuatro para el que va montado. Desde un bajo, dos y medio. Desde una loma, más de cinco.</p>
+<p>Es decir que el que andaba a caballo tenía delante otro partido. Y también que el horizonte, acá, casi nunca es el horizonte: es la próxima loma. Lo que queda escondido entre una y otra es siempre lo bajo, la cañada, el agua, el que viene.</p>
+<div class="fig" id="mirador">
+<div class="ctl"><label for="lugarB">Pararse en <select id="lugarB" class="lugares"></select></label>
+<span role="group" aria-label="Altura de los ojos" style="display:flex;gap:4px;flex-wrap:wrap"><button type="button" data-ojo="1.6" aria-pressed="true">De pie</button><button type="button" data-ojo="2.4" aria-pressed="false">A caballo</button><button type="button" data-ojo="10" aria-pressed="false">Mangrullo</button></span>
+<label for="az">Mirar hacia el <b id="azT"></b><input type="range" id="az" min="0" max="355" step="5" value="45"></label></div>
+<svg class="chart" id="perfil" viewBox="0 0 620 230" role="img" aria-label="Corte del terreno en el rumbo elegido"></svg>
+<div id="perTxt" class="ui" aria-live="polite" style="font-size:1rem;line-height:1.45;margin-top:6px"></div>
+<div class="ley" style="margin:8px 0 0"><span><i class="l" style="color:var(--carmin)"></i>se ve</span><span><i class="l" style="color:var(--neutro)"></i>queda escondido</span></div>
+</div>
+<p style="margin-top:1.4em">Hubo quien miró esto y escribió desierto. No faltaba gente ni faltaba agua, faltaba bajarse. Me atrevería a decir que buena parte de aquel vacío se armó así, desde una loma, mirando por encima de todo lo que estaba en el bajo.</p>
+</div></section>
+
+
+<section class="cap" id="pagos" data-tab="pagos"><div class="blk" data-v="pagos">
+<h2>Ordenar: los nueve Pagos, una propuesta del Plan</h2>
+<p>Una región no está en el suelo esperando que la encuentren, la hace alguien para algo. Lo que vimos hasta acá se puede cortar de muchas maneras: por cuencas, por series de suelo, por lo que se siembra, por adónde se va al médico. Los Pagos son otra cosa, una propuesta del Plan de Ordenamiento Territorial, una figura de planificación, y conviene no confundirlos con ninguna de aquellas: adentro de cada uno hay varios suelos y a veces dos cuencas.</p>
+<p>El Plan se corrió de la zona y probó con otra palabra. La zona dice para qué se usa un suelo; el Pago, tal como lo propone el Plan, quiere decir además de dónde se es. Son nueve, y el nombre de cada uno no describe lo que hay, propone lo que podría haber. Por eso no hay que asombrarse de que los dos que se llaman del Habitar estén entre los más vacíos de gente y más llenos de cultivo. Esa distancia es, justamente, el trabajo pendiente.</p>
+<div class="pags" id="listaPagos"></div>
+</div></section>
+
+
+<section class="cap" id="limite" data-tab="pagos"><div class="blk" data-v="limite">
+<h2>¿Y dónde termina Giles?</h2>
+<p>En el plano es fácil. Hay un polígono de 113.500 hectáreas, con sus vértices, sus lados derechos y sus escalones, y de un lado se paga la tasa acá y del otro allá. Pero no creo que nadie en Villa Espil sienta que vive más lejos de Luján porque una línea lo diga. El que nació en Azcuénaga puede hacer las compras en Giles, tener la familia en Carlos Keen y mandar el agua al Areco.</p>
+<p>Los nueve Pagos son la respuesta que propone el Plan para ordenar lo que quedó adentro de ese polígono. Es una propuesta, y como toda propuesta se discute, se camina, se corrige. Ninguna de las capas de esta web la demuestra por separado, ni el relieve, ni la cuenca, ni el riel, ni el censo, aunque cada una le ponga algo o le haga alguna pregunta.</p>
+<p>No intento dejar demostrado más que eso, que este suelo no es el fondo donde pasan las cosas. Las hace pasar de un modo y no de otro. Queda por preguntar, y no se puede preguntar desde un escritorio, si el que vive en cada uno de esos nueve Pagos se reconoce en el nombre que le tocó.</p>
+</div></section>
+
+
+<section class="cap" id="fuentes" data-tab="fuentes"><div class="blk" data-v="situacion">
+<h2>Cómo se hizo y lo que falta saber</h2>
+<p><b>Relieve.</b> Sale de un modelo de elevación mundial de unos treinta metros por celda (Terrain Tiles, basado sobre todo en el radar SRTM), suavizado y remuestreado a 63 metros. Las cotas son aproximadas, el radar confunde árboles y techos con suelo, y en una llanura un metro es mucho. Las cuencas, la altura sobre la cañada y lo que se ve o no se ve se calcularon sobre ese modelo. El horizonte cuenta solo el terreno, sin montes ni casas ni maíz crecido.</p>
+<p><b>Agua y caminos.</b> Los arroyos y las curvas de nivel son del Instituto Geográfico Nacional, en las capas del SIG municipal. Los afluentes sin clasificar vienen de la capa de afluentes del municipio y, donde falta, de OpenStreetMap. La red de caminos es la del SIG municipal. Las curvas del IGN y los colores de altimetría son dos mediciones distintas y no siempre coinciden.</p>
+<p><b>Suelos.</b> Es la carta digital del INTA a 1:50.000, con 74 unidades. El color dice la serie que domina; al tocar el mapa se lee la unidad completa, con las otras series que la acompañan. La capacidad de uso es la de la carta provincial del INTA que publica GeoINTA; cuatro unidades que no están ahí se completaron con la descripción de la hoja 3560-11 o, en una de 470 hectáreas, por semejanza. El índice de productividad sale de esa misma hoja, y para el oeste queda sin dato.</p>
+<p><b>Clima.</b> La lluvia es la del pluviómetro municipal: mes a mes de 1976 a 2000, de 2007 a 2012 y en 2014. Entre 1981 y 2000 el modelo de la NASA, que usamos para los años que faltan, da en promedio 50 milímetros más por año. Los vientos y las temperaturas son de las estaciones Junín y Ezeiza, las dos más cercanas con serie larga, de 2001 a agosto de 2025; ninguna está en el partido, y el promedio de las dos es una aproximación. El Niño y La Niña se calcularon con la temperatura del Pacífico en el mismo modelo de la NASA, con promedios de tres meses y medio grado de umbral.</p>
+<p><b>Cruces.</b> Todos los temas se llevaron a una misma grilla de 31,5 metros. El parcelario cubre el campo, no los pueblos ni todas las quintas, y lo que queda afuera se muestra aparte. La densidad por radio es la del censo de 2010, el último que tenemos dibujado con su población.</p>
+<p><b>Casas y agua.</b> La distancia se comparó con quinientos sorteos de la misma cantidad de puntos. Vale como indicio: los planos no cubren todo el partido y una misma casa puede estar en más de uno.</p>
+<h3>Lo que no cierra o no encontramos</h3>
+<ul class="no">
+<li>La cuenca del Areco figura con 2.155 km² en el estudio provincial de 2017 y con 3.724 en otro.</li>
+<li>En la cuenca alta del Luján las estaciones midieron unos 600 mm en 2005 y casi 1.800 en 2014 (Molero, Pereyra y Marcomini, 2022). El modelo de la NASA da 860 en 2005, así que los años secos sin registro propio pueden haber sido más secos de lo que muestra el gráfico. El pluviómetro municipal midió 1.688 en 2014.</li>
+<li>El INTA no dice siempre lo mismo. La Mercedes pura es de clase II en la descripción de la hoja y de clase I en la carta provincial, y dos unidades más cambian de clase. Seguimos la carta provincial. El índice de productividad del oeste, hoja 3560-10, no lo tuvimos a mano.</li>
+<li>Cucullú, Espora y Tuyutí figuran con dos fechas según dónde se lea. Tomamos una como la de la estación y otra como la del pueblo. Para Espora y Tuyutí las dos están en García; para Cucullú, la estación está en García y la fundación, el 29 de octubre de 1898, en los fundamentos de la ley 15.466. Según esos fundamentos la tierra de la estación también la donó Juan Simón Cucullú, y no aclaran cómo se lleva eso con un tren que ya paraba desde 1889.</li>
+<li>La lonja donada en 1793 se ubicó de manera aproximada, desde la cañada a la altura del pueblo y con el rumbo que da el acta. No es un replanteo.</li>
+<li>El promedio de 350 hectáreas por explotación (47.901 entre 136) no es del todo comparable con el de 1960.</li>
+<li>Faltan una serie larga y pareja de temperatura y viento, la lluvia municipal de 2001 a 2006 y de 2015 en adelante, aforos de los arroyos, una medición de la erosión, una carta de suelos decapitados y un mapa del acuífero a esta escala.</li>
+</ul>
+<h3>Fuentes</h3>
+<ul class="no fu">
+<li>Addesso, J. P. (2020), <i>Características físio-hidrográficas del noreste de la Provincia de Buenos Aires</i>, seminario de doctorado, Universidad del Salvador: orden de los temas, geología, suelos y clima regionales.</li>
+<li>INTA, Carta de suelos de la República Argentina, 1:50.000, versión digital del partido; carta provincial, <a href="https://geointa.inta.gob.ar/">GeoINTA</a>; y descripción de las unidades de la hoja 3560-11 Luján. INTA, Mapa Nacional de Cultivos, invierno 2020 y verano 2021.</li>
+<li>Instituto Geográfico Nacional: cursos de agua con su régimen y curvas de nivel cada 2,5 metros.</li>
+<li>Municipalidad de San Andrés de Giles, SIG y registros municipales: caminos, parcelario rural 2020, edificación rural 2022, actividades intensivas 2021, y registro de lluvias 1976 a 2014.</li>
+<li>Municipalidad de San Andrés de Giles, <a href="https://surtecto.github.io/WEB-Plan-SAG-V3/">Plan de Ordenamiento Territorial</a>, tomos 3 a 7, 2026: Pagos, censo 2022 por radio, uso del suelo INTA 2020/21, caminos, actividades intensivas.</li>
+<li>INDEC, censos de población de 1869 a 2022 y censos agropecuarios de 2002 y 2018, según la <a href="https://surtecto.github.io/proceso-historico-giles/">línea histórica</a> y el Plan.</li>
+<li>García, Secundino N. (1986), <i>Historia de San Andrés de Giles (desde sus orígenes hasta 1930)</i>, La Plata, Ministerio de Gobierno de la Provincia.</li>
+<li>Serman y Asociados (2015), Plan maestro integral del río Luján, capítulo VI, diagnóstico ambiental, Provincia de Buenos Aires: clima, acuíferos, vegetación.</li>
+<li>Dirección Provincial de Obra Hidráulica (2017), estudio de impacto ambiental del río Areco: cuenca, napa, fauna y peces (cita a Liotta, 2000).</li>
+<li>Fucks y otros (2011), geología y geomorfología de la cuenca del río Areco, <a href="http://sedici.unlp.edu.ar/bitstream/handle/10915/60698/Documento_completo.pdf-PDFA.pdf?sequence=1&amp;isAllowed=y">Revista de la Asociación Geológica Argentina 68</a>.</li>
+<li>Estudio ambiental de una planta del partido, <a href="https://www.ambiente.gba.gob.ar/sites/default/files/abstract%20ampliatoria%20Campo%20Austral.pdf">Provincia de Buenos Aires</a>: perforación y acuíferos.</li>
+<li>Clima: <a href="https://power.larc.nasa.gov/">NASA POWER</a> (lluvia de los años sin registro municipal y temperatura del Pacífico), <a href="https://registry.opendata.aws/noaa-ghcn/">NOAA GHCN</a> y <a href="https://registry.opendata.aws/noaa-isd/">NOAA ISD</a> (temperaturas y vientos de Junín y Ezeiza). El Niño de 2026: <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc_Sp.shtml">Centro de Predicción Climática de la NOAA</a> y <a href="https://eleconomista.com.ar/internacional/el-nino-2026-ya-rivaliza-mas-fuertes-pacifico-frente-peru-esta-5-c-mas-calido-smn-espera-verano-lluvioso-n100557">El Economista</a>.</li>
+<li>La imagen del inicio se generó con inteligencia artificial, en Canva, y se retocó para esta web. Nadie de los que aparecen existe.</li>
+<li>Kusch, R. (1976), <i>Geocultura del hombre americano</i>, García Cambeiro, citado por <a href="https://pensarenmovimiento.untref.edu.ar/uploads/pdf/1650375815.pdf">el volumen sobre su pensamiento editado por la UNTREF</a>.</li>
+<li>Dardel, É. (2013), <i>El hombre y la tierra. Naturaleza de la realidad geográfica</i>, Biblioteca Nueva (original de 1952), citado por la <a href="https://revistas.upn.edu.co/index.php/anekumene/article/download/8020/6300/19803">reseña de Gómez Maury</a> en <i>Anekumene</i>.</li>
+<li>Deschamps, Otero y Tonni (2014), cambio climático en la pampa bonaerense, <a href="https://api.naturalis.fcnym.unlp.edu.ar/server/api/core/bitstreams/a2fe8105-595a-4675-91f8-403f9dddf1b8/content">Universidad de Belgrano, documento de trabajo 304</a>.</li>
+<li>Valle, González y Pereyra (2025), riesgo hidrometeorológico en la cuenca del arroyo de la Cruz, <a href="https://posicion-inigeo.unlu.edu.ar/posicion/article/download/315/286/1080">Posición 13</a>.</li>
+<li>Molero, Pereyra y Marcomini (2022), inundaciones en la cuenca superior y media del río Luján, <a href="https://dialnet.unirioja.es/descarga/articulo/8802481.pdf">Revista de Geología Aplicada a la Ingeniería y al Ambiente 49</a>.</li>
+<li>Worcel, Vangeli y Chagas (2024), cárcavas en la Pampa Ondulada, <a href="https://www.scielo.org.ar/scielo.php?script=sci_arttext&amp;pid=S1850-20672024000200168">Ciencia del Suelo 42</a>.</li>
+<li>Burkart y otros (2011), <i>Plant Ecology</i> 212, citado en <a href="https://bibliotecadigital.exactas.uba.ar/download/ecologiaaustral/ecologiaaustral_v034_n03_p622.pdf">Ecología Austral 34</a>.</li>
+<li>Hendel (2018), cambios agrarios en San Andrés de Giles, <a href="https://dialnet.unirioja.es/descarga/articulo/6786223.pdf">Ágora</a>.</li>
+<li>Provincia de Buenos Aires, <a href="https://normas.gba.gob.ar/documentos/BdR9P4s7.html">fundamentos de la ley 15.466</a>: fundación de Cucullú. <a href="http://hcdsanandresdegiles.blogspot.com/2015/01/176114-uso-de-agroquimicos.html">Ordenanza 1761/14</a>, uso de agroquímicos. Autovía de la Ruta 41: <a href="https://www.construar.com.ar/2026/05/provincia-de-buenos-aires-transforma-la-ruta-provincial-41-en-autovia-entre-san-andres-de-giles-y-san-antonio-de-areco/">Construar, mayo de 2026</a>.</li>
+<li>Archivo Histórico de Geodesia, duplicados de mensura: 190 mensuras, caminos y poblaciones digitalizados por J. P. Addesso.</li>
+<li>Nombres de los arroyos, lagunas y vías fuera del partido: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, por <a href="https://overturemaps.org/">Overture Maps</a>, licencia ODbL. Cobertura: © <a href="https://esa-worldcover.org/">ESA WorldCover</a> 2021, con datos Copernicus Sentinel modificados, CC BY 4.0. Agua superficial 1984-2021: Comisión Europea, JRC. Relieve: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>, Mapzen y Amazon Web Services.</li>
+<li>Red Hidrológica Nacional, estación San Andrés de Giles, en la base del <a href="https://alerta.ina.gob.ar/pub/mapa">Instituto Nacional del Agua</a>, 2025 y 2026.</li>
+</ul>
+</div></section>
+
+<nav class="sigue ui" id="sigue" aria-label="Seguir"></nav>
+</main>
+
+<aside class="mapa" aria-label="Mapa del partido">
+<div class="vistas" role="group" aria-label="Mapas de cada tema" id="vistas"></div>
+<div class="lienzo" id="lienzo"><svg id="mapa" role="img" aria-label="Mapa del partido de San Andrés de Giles" preserveAspectRatio="xMidYMid meet"></svg>
+<button type="button" class="bcap" id="bCapas" aria-expanded="false" aria-controls="panel">Capas</button>
+<button type="button" class="bcap b2" id="bCru" aria-pressed="false">Cruzar dos temas</button>
+<div class="panel" id="panel" hidden role="region" aria-label="Administrador de capas"><button type="button" id="pX" aria-label="Cerrar">×</button><h3>Capas del mapa</h3>
+<label class="s" for="temA">Tema de fondo</label><select id="temA"></select><p id="temF"></p>
+<label class="s" for="trans">Transparencia del tema</label><input type="range" id="trans" min="0" max="90" step="5">
+<label class="s" for="temB">Cruzar con</label><select id="temB"></select><p>El segundo tema se dibuja en bandas sobre el primero.</p>
+<button type="button" id="irCru">Medir el cruce en hectáreas</button>
+<div id="capas"></div>
+<button type="button" id="fijo" hidden>Volver a las capas del tema</button>
+<h3 style="margin-top:14px">Qué hay en el punto</h3><p id="puntoU">Tocar el mapa para leer todos los temas en ese lugar.</p><dl class="punto" id="punto"></dl></div>
+<div class="zoom"><button type="button" id="zin" aria-label="Acercar">+</button><button type="button" id="zout" aria-label="Alejar">−</button><button type="button" id="zre" aria-label="Ver el partido entero">⤢</button></div>
+<div class="escala ui"><b id="escT"></b><span id="escB"></span></div></div>
+<div class="tiempo ui" id="tiempo" hidden><button type="button" id="tPlay" aria-pressed="false">▶ Pasar el año</button><label class="vh" for="tMes">Mes</label><input type="range" id="tMes" min="0" max="12" value="0"><b id="tTxt">Todo el año</b><span class="seg" id="tEst" role="group" aria-label="Estación del año"></span></div>
+<div class="pie ui"><div class="ley" id="ley"></div><div id="lec" aria-live="polite"></div></div>
+</aside>
+</div>
+<div id="tip" role="status"></div>
+<script src="app.js"></script>
+<script src="clima.js"></script>
+</body>
+</html>
