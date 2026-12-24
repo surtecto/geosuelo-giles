@@ -241,7 +241,7 @@ const inicia=async D=>{
   const q=D.pagos.find((_,n)=>G.pag.children[n].isPointInFill(Object.assign(svg.createSVGPoint(),{x:p[0],y:p[1]})));
   const c=CU[g.c];const f=!den[i];const a=alt[i];
   lec(`${f?'Fuera del partido. ':q?(q.s==='ciudad'?'La ciudad. ':'Acá. '):''}`,`Unos ${nf(E[i])} m sobre el mar${a<25?`, ${a<.8?'en el bajo mismo':nf(a)+' m por encima de la cañada que le toca'}`:''}.${c?` El agua se va al ${c.n==='Areco'||c.n==='Luján'?'río '+c.n:c.n}.`:''}`);
-  if(!f&&RAS.uni){const j=Math.floor(p[1]*2)*W2+Math.floor(p[0]*2),q=UNI[RAS.uni[j]-1],di=t=>TEMAS[t].k[clase(t)[j]]?.n;
+  if(!f&&RAS.uni){const j=Math.floor(p[1]*2)*W2+Math.floor(p[0]*2),q=UNI[RAS.uni[j]-1],di=t=>TEMAS[t].k[clase(t)?.[j]]?.n;
    if(st.t){const su=TEMAS[st.t].g==='Suelos';lec(`${TEMAS[st.t].n}: ${di(st.t)}. `,(su?detU(q)+' ':'')+(st.b?`${TEMAS[st.b].n}: ${di(st.b)}. `:'')+`Unos ${nf(E[i])} m sobre el mar.`)}
    $('#punto').replaceChildren(...Object.keys(TEMAS).flatMap(t=>[h('dt',{},TEMAS[t].n),h('dd',{},di(t)||'sin dato')]));$('#puntoU').textContent=detU(q)}
   $('#gotaTxt').textContent=c?`Baja ${nf(g.km)} km dentro de este mapa y sale hacia ${c.d}.`:'Desde ahí el agua se va del mapa antes de que podamos seguirla.';
