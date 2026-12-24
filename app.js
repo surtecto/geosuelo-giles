@@ -241,7 +241,7 @@ const inicia=async D=>{
   const q=D.pagos.find((_,n)=>G.pag.children[n].isPointInFill(Object.assign(svg.createSVGPoint(),{x:p[0],y:p[1]})));
   const c=CU[g.c];const f=!den[i];const a=alt[i];
   lec(`${f?'Fuera del partido. ':q?(q.s==='ciudad'?'La ciudad. ':'Acá. '):''}`,`Unos ${nf(E[i])} m sobre el mar${a<25?`, ${a<.8?'en el bajo mismo':nf(a)+' m por encima de la cañada que le toca'}`:''}.${c?` El agua se va al ${c.n==='Areco'||c.n==='Luján'?'río '+c.n:c.n}.`:''}`);
-  if(!f&&RAS.uni){const j=Math.floor(p[1]*2)*W2+Math.floor(p[0]*2),q=UNI[RAS.uni[j]-1],di=t=>TEMAS[t].k[clase(t)?.[j]]?.n;
+  if(!f&&RAS.uni){const j=Math.floor(p[1]*2)*W2+Math.floor(p[0]*2),q=UNI[RAS.uni[j]-1],di=t=>TEMAS[t].k[clase(t)[j]]?.n;
    if(st.t){const su=TEMAS[st.t].g==='Suelos';lec(`${TEMAS[st.t].n}: ${di(st.t)}. `,(su?detU(q)+' ':'')+(st.b?`${TEMAS[st.b].n}: ${di(st.b)}. `:'')+`Unos ${nf(E[i])} m sobre el mar.`)}
    $('#punto').replaceChildren(...Object.keys(TEMAS).flatMap(t=>[h('dt',{},TEMAS[t].n),h('dd',{},di(t)||'sin dato')]));$('#puntoU').textContent=detU(q)}
   $('#gotaTxt').textContent=c?`Baja ${nf(g.km)} km dentro de este mapa y sale hacia ${c.d}.`:'Desde ahí el agua se va del mapa antes de que podamos seguirla.';
@@ -299,7 +299,7 @@ const inicia=async D=>{
   if((v==='cuencas'||v==='horizonte')&&!P){const n=v==='cuencas'?'Heavy':'Azcuénaga';$$('.lugares').forEach(s=>s.value=n);para(L[n].map(v=>v+.01))}
   if(v==='horizonte'){cuencaVista();perfil()}
   todo();if(!propio)lec(...TXT[v]);muestraG();document.dispatchEvent(new Event('geo-vista'))};
- fetch('capas.json').then(r=>r.json()).then(async c=>{for(const k in c)RAS[k]=await lee(c[k]);TOT=0;for(let i=0;i<N4;i++)if(RAS.uni[i])TOT++;todo();for(const t in TEMAS){await new Promise(r=>setTimeout(r));AR[t]=areas(t)}graficos();leyenda();tablaC()}).catch(e=>{console.error(e);$('#lec').textContent='Los temas del mapa no se pudieron cargar.'});
+ fetch('capas.json').then(r=>r.json()).then(async c=>{const R={};await Promise.all(Object.keys(c).map(async k=>{R[k]=await lee(c[k])}));Object.assign(RAS,R);TOT=0;for(let i=0;i<N4;i++)if(RAS.uni[i])TOT++;todo();if(P&&(vista==='cuencas'||vista==='horizonte'))para(P);for(const t in TEMAS){await new Promise(r=>setTimeout(r));AR[t]=areas(t)}graficos();leyenda();tablaC()}).catch(e=>{console.error(e);$('#lec').textContent='Los temas del mapa no se pudieron cargar.'});
  for(const v in VISTAS){const b=h('button',{type:'button','data-v':v,'aria-pressed':'false'},VISTAS[v]);b.onclick=()=>{propio=false;vista='';ver(v)};$('#vistas').append(b)}
  const rotAz=()=>{$('#azT').textContent=nomAz(az)};$('#az').value=az;rotAz();$('#az').oninput=()=>{az=+$('#az').value;rotAz();if(P)perfil()};
  relieve();enc();
